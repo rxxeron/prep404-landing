@@ -1,25 +1,33 @@
 import type { Metadata } from "next";
+import { Plus_Jakarta_Sans, DM_Sans, Hind_Siliguri } from "next/font/google";
 import "./globals.css";
 
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
+const dm = DM_Sans({ subsets: ["latin"], variable: "--font-dm", display: "swap" });
+const bangla = Hind_Siliguri({
+  subsets: ["bengali"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-bangla",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Prep404 • Gamified Exam Preparation & Socratic AI Platform",
+  title: "Prep404 • Crack your admission test",
   description:
-    "Master NSU, BRACU, IUB, AUST, UIU university admissions and competitive exams with real-time 1v1 PvP speed battles, 120 FPS KaTeX math typesetting, and Socratic AI tutoring.",
-  icons: {
-    icon: "/favicon.ico",
-  },
+    "Live model tests, a Mistake Vault that remembers for you, 1v1 battles and Bhaiya — an AI tutor who explains in Bangla. Built for DU, BUET, medical and private university hopefuls.",
+  icons: { icon: "/favicon.ico" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+// Applies saved theme / text size / language before paint to avoid a flash.
+const prefsScript = `try{var p=JSON.parse(localStorage.getItem('p404-prefs')||'{}');var d=document.documentElement;var t=p.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.dataset.theme=t;d.dataset.size=p.size||'md';d.dataset.calm=p.calm?'on':'off';d.lang=p.lang==='bn'?'bn':'en';}catch(e){}`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark">
-      <body className="min-h-screen bg-[#0B0F19] text-[#F9FAFB] antialiased flex flex-col selection:bg-blue-600 selection:text-white">
-        {children}
-      </body>
+    <html lang="en" suppressHydrationWarning className={`${jakarta.variable} ${dm.variable} ${bangla.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: prefsScript }} />
+      </head>
+      <body className="min-h-screen bg-bg font-body text-ink antialiased">{children}</body>
     </html>
   );
 }

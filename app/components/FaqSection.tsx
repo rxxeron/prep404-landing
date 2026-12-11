@@ -1,74 +1,80 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
+import { usePrefs } from "./Prefs";
 
-interface FaqItem {
-  q: string;
-  a: string;
-}
+type L = { en: string; bn: string };
 
-const faqs: FaqItem[] = [
+const faqs: { q: L; a: L }[] = [
   {
-    q: "Does Prep404 support English Medium & Cambridge/Edexcel A-Level candidates?",
-    a: "Yes! Prep404 features custom curriculum pathways for both HSC (Bangla & English Version) and Cambridge/Edexcel A-Levels. Questions, scientific terms, and explanation notations match your specific academic syllabus.",
+    q: { en: "Is the question bank based on real past papers?", bn: "প্রশ্নব্যাংক কি আসল পুরনো প্রশ্ন থেকে?" },
+    a: {
+      en: "Yes. 18,000+ questions from DU, BUET, medical and private university papers since 2010, each checked by teachers and tagged by topic and difficulty.",
+      bn: "হ্যাঁ। ২০১০ থেকে ঢাবি, বুয়েট, মেডিকেল ও প্রাইভেট বিশ্ববিদ্যালয়ের ১৮,০০০+ প্রশ্ন — প্রতিটি শিক্ষকের যাচাই করা, টপিক ও কঠিনতা অনুযায়ী সাজানো।",
+    },
   },
   {
-    q: "How does the Socratic AI differ from standard ChatGPT or search engines?",
-    a: "Generic AI chatbots immediately output the final answer key, which degrades active problem-solving retention during timed exams. Prep404's Socratic AI tutor diagnoses where your logic is stuck and yields progressive, hint-based scaffolding without spoiling the answer.",
+    q: { en: "Can I use Prep404 on a computer?", bn: "কম্পিউটারে কি Prep404 চালানো যায়?" },
+    a: {
+      en: "Yes. Start free on the web from any browser — your progress syncs with the Android app on the same account.",
+      bn: "হ্যাঁ। যেকোনো ব্রাউজারে ওয়েবে ফ্রি শুরু করো — একই অ্যাকাউন্টে অ্যান্ড্রয়েড অ্যাপের সাথে অগ্রগতি সিঙ্ক হবে।",
+    },
   },
   {
-    q: "How does the 1v1 PvP speed battle system work?",
-    a: "Our backend runs on a high-throughput Redis 7.2 in-memory battle engine. When you initiate matchmaking, you are paired in under 50ms with a candidate of comparable league rating. You answer identical timed problem sets synchronously over WebSockets.",
+    q: { en: "How do bKash and Nagad payments work?", bn: "বিকাশ ও নগদে পেমেন্ট কীভাবে হয়?" },
+    a: {
+      en: "Pick a plan, pay with bKash, Nagad, Rocket or card, and your plan activates automatically. You can also send money and we match it by SMS, or a parent can pay through a share link.",
+      bn: "প্ল্যান বেছে বিকাশ, নগদ, রকেট বা কার্ডে পে করো — প্ল্যান নিজে থেকেই চালু হবে। সেন্ড মানি করলে SMS দিয়ে মিলিয়ে নিই, অথবা অভিভাবক শেয়ার লিংকে পে করতে পারেন।",
+    },
   },
   {
-    q: "How does negative marking work in full mock exams?",
-    a: "Our exam simulator enforces the official 0.25 negative marking penalty for incorrect choices on 1-mark questions, accurately reflecting NSU, BRACU, and BCS testing standards. This trains candidates to strategically manage uncertainty and eliminate blind guessing.",
+    q: { en: "Does it work offline?", bn: "অফলাইনে কি কাজ করে?" },
+    a: {
+      en: "Your due review cards and downloaded question sets work offline. Results sync the next time you are online.",
+      bn: "রিভিউ কার্ড ও ডাউনলোড করা প্রশ্নসেট অফলাইনে চলে। অনলাইনে এলে ফলাফল সিঙ্ক হয়।",
+    },
   },
   {
-    q: "Can I practice questions and formula revisions offline?",
-    a: "Yes. The Prep404 client stores your active practice maps, question sets, and FSRS spaced repetition review cards locally on your device, allowing you to revise seamlessly even with low or intermittent connectivity.",
-  },
-  {
-    q: "Which payment channels are supported for Pro subscriptions?",
-    a: "We support seamless, instant one-tap local payments via bKash Direct, Nagad, Rocket, as well as all major Visa/Mastercard debit and credit cards with instant automated plan activation.",
+    q: { en: "Is my data safe?", bn: "আমার তথ্য কি নিরাপদ?" },
+    a: {
+      en: "We never sell your data. Results and chats are encrypted, and you can delete your account at any time. See our privacy policy for details.",
+      bn: "আমরা কখনো তোমার তথ্য বিক্রি করি না। ফলাফল ও চ্যাট এনক্রিপ্টেড, যেকোনো সময় অ্যাকাউন্ট মুছে ফেলা যায়। বিস্তারিত প্রাইভেসি পলিসিতে।",
+    },
   },
 ];
 
 export default function FaqSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-  const toggle = (idx: number) => {
-    setOpenIndex(openIndex === idx ? null : idx);
-  };
+  const { t } = usePrefs();
+  const [open, setOpen] = useState<number | null>(0);
+  const base = useId();
 
   return (
-    <div className="mx-auto max-w-3xl space-y-3">
-      {faqs.map((faq, idx) => {
-        const isOpen = openIndex === idx;
+    <div className="space-y-3">
+      {faqs.map((f, i) => {
+        const isOpen = open === i;
+        const panel = `${base}-p${i}`;
         return (
           <div
-            key={idx}
-            className="rounded-xl border border-gray-800 bg-gray-900/60 overflow-hidden transition-all duration-200 hover:border-gray-700"
+            key={i}
+            className={`rounded-2xl border bg-surface transition-colors ${isOpen ? "border-orange" : "border-line"}`}
           >
-            <button
-              onClick={() => toggle(idx)}
-              className="flex w-full items-center justify-between p-5 text-left font-semibold text-white transition hover:text-blue-400 cursor-pointer"
-            >
-              <span className="text-base md:text-lg pr-4">{faq.q}</span>
-              <span
-                className={`text-xl text-gray-400 transition-transform duration-200 ${
-                  isOpen ? "rotate-45 text-blue-400" : ""
-                }`}
+            <h3>
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={panel}
+                onClick={() => setOpen(isOpen ? null : i)}
+                className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-display text-base font-semibold text-ink md:text-lg"
               >
-                +
-              </span>
-            </button>
-
-            {isOpen && (
-              <div className="border-t border-gray-800/80 px-5 pb-5 pt-3 text-sm text-gray-300 leading-relaxed">
-                {faq.a}
-              </div>
-            )}
+                {t(f.q)}
+                <span aria-hidden className="text-2xl leading-none text-accent">
+                  {isOpen ? "–" : "+"}
+                </span>
+              </button>
+            </h3>
+            <div id={panel} hidden={!isOpen} className="px-6 pb-5 text-sm leading-relaxed text-ink-2 md:text-base">
+              {t(f.a)}
+            </div>
           </div>
         );
       })}

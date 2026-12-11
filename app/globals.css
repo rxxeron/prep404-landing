@@ -1,28 +1,130 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* Prep404 brand tokens. Light theme is the default; [data-theme="dark"] swaps surfaces. */
 :root {
-  --background: #0b0f19;
-  --foreground: #f9fafb;
+  --orange: #ff7a36;
+  --orange-ink: #c2410c; /* AA on cream/white for small orange text */
+  --plum: #542747;
+  --plum-deep: #2a1225;
+  --cream: #fff3e6;
+  --sun: #ffd166;
+  --green: #1f9d55;
+  --green-deep: #146c3a;
+
+  --bg: #fff8f0;
+  --bg-alt: #fff3e6;
+  --surface: #ffffff;
+  --surface-2: #fdf1e4;
+  --line: #f0dcc8;
+  --ink: #2a1225;
+  --ink-2: #5d4656;
+  --accent-text: var(--orange-ink);
+}
+
+[data-theme="dark"] {
+  --bg: #1a0b17;
+  --bg-alt: #211020;
+  --surface: #2a1225;
+  --surface-2: #34182e;
+  --line: #4a2a42;
+  --ink: #fff3e6;
+  --ink-2: #dcc6d3;
+  --accent-text: #ffa36f;
+}
+
+@theme inline {
+  --color-orange: var(--orange);
+  --color-plum: var(--plum);
+  --color-plum-deep: var(--plum-deep);
+  --color-cream: var(--cream);
+  --color-sun: var(--sun);
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-accent: var(--accent-text);
+  --font-display: var(--font-jakarta), var(--font-bangla), system-ui, sans-serif;
+  --font-body: var(--font-dm), var(--font-bangla), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+html[data-size="lg"] {
+  font-size: 112.5%;
+}
+html[data-size="xl"] {
+  font-size: 125%;
 }
 
 body {
-  background-color: #0b0f19;
-  color: #f9fafb;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   overflow-x: hidden;
 }
 
-/* Custom scrollbars */
-::-webkit-scrollbar {
-  width: 8px;
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
-::-webkit-scrollbar-track {
-  background: #0b0f19;
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--plum-deep);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
 }
-::-webkit-scrollbar-thumb {
-  background: #1f2937;
-  border-radius: 4px;
+.skip-link:focus {
+  top: 1rem;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #374151;
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.float-card {
+  animation: float-y 6s ease-in-out infinite;
+}
+.float-card.delay {
+  animation-delay: -3s;
+}
+
+@keyframes pulse-dot {
+  50% {
+    opacity: 0.35;
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+/* Calm mode (access bar) and OS reduced-motion both stop motion. */
+html[data-calm="on"] *,
+html[data-calm="on"] *::before,
+html[data-calm="on"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
