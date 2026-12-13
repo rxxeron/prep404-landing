@@ -69,7 +69,7 @@ function Nav() {
           <a href={APP_URL} className="hidden text-[15px] font-semibold text-white sm:inline">
             {t({ en: "Log in", bn: "লগ ইন" })}
           </a>
-          <a href={planHref("free")} className="inline-flex min-h-[42px] items-center rounded-xl bg-orange px-4 font-display text-[15px] font-bold text-plum-deep">
+          <a href={planHref("free")} data-plan="free" className="inline-flex min-h-[42px] items-center rounded-xl bg-orange px-4 font-display text-[15px] font-bold text-plum-deep">
             {t({ en: "Start free", bn: "ফ্রি শুরু" })}
           </a>
         </div>

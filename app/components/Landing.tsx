@@ -139,7 +139,7 @@ function Hero() {
             })}
           </p>
           <div className="mt-7 flex flex-wrap gap-3.5">
-            <a href={planHref("free")} className={btnPrimary}>
+            <a href={planHref("free")} data-plan="free" className={btnPrimary}>
               {t({ en: "Take a free mock now", bn: "এখনই ফ্রি মক দাও" })}
             </a>
             <a href={PLAY_URL} className={btnGhostDark}>
@@ -418,7 +418,7 @@ function LiveBand() {
           </p>
         </div>
         <Countdown />
-        <a href={planHref("free")} className={`${btnPrimary} self-start lg:self-auto`}>
+        <a href={planHref("free")} data-plan="free" className={`${btnPrimary} self-start lg:self-auto`}>
           {t({ en: "Book my seat — free", bn: "আমার সিট বুক করো — ফ্রি" })}
         </a>
       </div>
@@ -550,6 +550,7 @@ function PlanCard({ p }: { p: Plan }) {
       </ul>
       <a
         href={planHref(p.id)}
+        data-plan={p.id}
         className={`mt-6 inline-flex min-h-12 items-center justify-center rounded-2xl font-display font-bold transition ${s.cta}`}
         aria-label={`${t(p.cta)} — ${t(p.name)}`}
       >
@@ -647,7 +648,7 @@ function FinalCta() {
           {t({ en: "Join 120,000 students preparing smarter, not longer.", bn: "১,২০,০০০ শিক্ষার্থীর সাথে যোগ দাও — বেশি না, স্মার্টভাবে পড়ো।" })}
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-3.5">
-          <a href={planHref("free")} className="inline-flex min-h-12 items-center rounded-2xl bg-plum-deep px-6 font-display font-bold text-white">
+          <a href={planHref("free")} data-plan="free" className="inline-flex min-h-12 items-center rounded-2xl bg-plum-deep px-6 font-display font-bold text-white">
             {t({ en: "Start free on web", bn: "ওয়েবে ফ্রি শুরু" })}
           </a>
           <a href={PLAY_URL} className="inline-flex min-h-12 items-center rounded-2xl border-2 border-plum-deep px-6 font-display font-bold">
