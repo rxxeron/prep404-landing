@@ -21,8 +21,12 @@ export default function Countdown() {
   const [left, setLeft] = useState<number | null>(null);
 
   useEffect(() => {
-    const target = nextFriday9pm(new Date());
-    const tick = () => setLeft(Math.max(0, target - Date.now()));
+    let target = nextFriday9pm(new Date());
+    const tick = () => {
+      const now = Date.now();
+      if (now >= target) target = nextFriday9pm(new Date(now + 1000));
+      setLeft(Math.max(0, target - now));
+    };
     tick();
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);

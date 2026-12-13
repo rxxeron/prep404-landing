@@ -299,7 +299,7 @@ function Features() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-[760px_1fr]">
+        <div className="mt-12 grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           <div className="rounded-[28px] bg-plum p-8 text-white lg:p-9">
             <IconBox tone="bg-white/10 text-sun" glyph="◎" />
             <h3 className="mt-5 font-display text-[28px] font-bold">{t({ en: "Live model tests, like the real hall", bn: "আসল হলের মতো লাইভ মডেল টেস্ট" })}</h3>
@@ -743,9 +743,15 @@ function Footer() {
             <ul className="mt-2.5 space-y-2.5 text-sm text-cream/80">
               {col.links.map((item) => (
                 <li key={item.label.en}>
-                  <a href={item.href} className="hover:text-white">
-                    {t(item.label)}
-                  </a>
+                  {item.href.startsWith("/") ? (
+                    <Link href={item.href} className="hover:text-white">
+                      {t(item.label)}
+                    </Link>
+                  ) : (
+                    <a href={item.href} className="hover:text-white">
+                      {t(item.label)}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>

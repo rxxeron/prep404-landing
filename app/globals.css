@@ -112,6 +112,7 @@ body {
 }
 
 /* Calm mode (access bar) and OS reduced-motion both stop motion. */
+html[data-calm="on"],
 html[data-calm="on"] *,
 html[data-calm="on"] *::before,
 html[data-calm="on"] *::after {
@@ -120,6 +121,7 @@ html[data-calm="on"] *::after {
   scroll-behavior: auto !important;
 }
 @media (prefers-reduced-motion: reduce) {
+  html,
   *,
   *::before,
   *::after {
