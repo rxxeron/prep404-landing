@@ -6,9 +6,9 @@ import AccessBar from "./AccessBar";
 import Countdown from "./Countdown";
 import FaqSection from "./FaqSection";
 import { PrefsProvider, usePrefs } from "./Prefs";
+import copy from "./landing-copy.json";
 
 type L = { en: string; bn: string };
-const bi = (en: string, bn: string): L => ({ en, bn });
 
 const PAY_URL = process.env.NEXT_PUBLIC_PAY_URL || "https://pay.prep404.app";
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://pay.prep404.app";
@@ -567,89 +567,7 @@ type Plan = {
 
 type ApiPlan = { code: string; price_paisa: number | string };
 
-const makePlan = (
-  id: Plan["id"],
-  name: [string, string],
-  price: string,
-  per: [string, string],
-  note: [string, string],
-  features: [string, string][],
-  cta: [string, string],
-  style: Plan["style"],
-): Plan => ({
-  id,
-  name: bi(name[0], name[1]),
-  price,
-  per: bi(per[0], per[1]),
-  note: bi(note[0], note[1]),
-  features: features.map(([en, bn]) => bi(en, bn)),
-  cta: bi(cta[0], cta[1]),
-  style,
-});
-
-const defaultPlans: Plan[] = [
-  makePlan(
-    "free",
-    ["Free", "ফ্রি"],
-    "৳0",
-    ["forever", "সবসময়"],
-    ["Try everything once", "সবকিছু একবার চেখে দেখো"],
-    [
-      ["3 model tests / month", "মাসে ৩টি মডেল টেস্ট"],
-      ["Mistake Vault (50 cards)", "মিস্টেক ভল্ট (৫০ কার্ড)"],
-      ["5 Bhaiya questions / day", "দিনে ৫টি ভাইয়া প্রশ্ন"],
-      ["Weekly live mock", "সাপ্তাহিক লাইভ মক"],
-    ],
-    ["Start free", "ফ্রি শুরু"],
-    "light",
-  ),
-  makePlan(
-    "access",
-    ["Access Pass", "অ্যাক্সেস পাস"],
-    "৳0",
-    ["need-based", "প্রয়োজনভিত্তিক"],
-    ["Everything in Pro Season", "প্রো সিজনের সবকিছু"],
-    [
-      ["Verified via school, madrasa or NGO partner", "স্কুল, মাদ্রাসা বা এনজিও পার্টনারের মাধ্যমে যাচাই"],
-      ["No income questions on screen", "স্ক্রিনে আয়ের কোনো প্রশ্ন নেই"],
-      ["All live mocks + national rank", "সব লাইভ মক + জাতীয় র‍্যাঙ্ক"],
-      ["Unlimited Bhaiya AI", "আনলিমিটেড ভাইয়া এআই"],
-    ],
-    ["Apply in 2 min", "২ মিনিটে আবেদন"],
-    "green",
-  ),
-  makePlan(
-    "pro",
-    ["Pro Season", "প্রো সিজন"],
-    "৳499",
-    ["until exam day", "পরীক্ষার দিন পর্যন্ত"],
-    ["Most students pick this", "বেশিরভাগ শিক্ষার্থী এটাই নেয়"],
-    [
-      ["Unlimited model tests", "আনলিমিটেড মডেল টেস্ট"],
-      ["Unlimited Mistake Vault", "আনলিমিটেড মিস্টেক ভল্ট"],
-      ["Unlimited Bhaiya AI", "আনলিমিটেড ভাইয়া এআই"],
-      ["All live mocks + national rank", "সব লাইভ মক + জাতীয় র‍্যাঙ্ক"],
-      ["OMR scanner", "OMR স্ক্যানার"],
-    ],
-    ["Get Pro Season", "প্রো সিজন নাও"],
-    "featured",
-  ),
-  makePlan(
-    "elite",
-    ["Elite", "এলিট"],
-    "৳1,299",
-    ["until exam day", "পরীক্ষার দিন পর্যন্ত"],
-    ["With mentor support", "মেন্টর সাপোর্টসহ"],
-    [
-      ["Everything in Pro", "প্রো-এর সবকিছু"],
-      ["Weekly 1:1 mentor call", "সাপ্তাহিক ১:১ মেন্টর কল"],
-      ["Personal study plan review", "ব্যক্তিগত স্টাডি প্ল্যান রিভিউ"],
-      ["Priority doubt solving", "অগ্রাধিকার ভিত্তিতে প্রশ্ন সমাধান"],
-    ],
-    ["Talk to us", "কথা বলো"],
-    "dark",
-  ),
-];
+const defaultPlans = copy.plans as Plan[];
 
 const formatTaka = (paisa: number) => `৳${Math.round(paisa / 100).toLocaleString("en-US")}`;
 
@@ -812,45 +730,6 @@ function FinalCta() {
 
 function Footer() {
   const { t } = usePrefs();
-  const cols: [L, [L, string][]][] = [
-    [
-      { en: "Product", bn: "প্রোডাক্ট" },
-      [
-        [{ en: "Live exams", bn: "লাইভ পরীক্ষা" }, "#live"],
-        [{ en: "Mistake Vault", bn: "মিস্টেক ভল্ট" }, "#features"],
-        [{ en: "Battle", bn: "ব্যাটল" }, "#features"],
-        [{ en: "Bhaiya AI", bn: "ভাইয়া এআই" }, "#features"],
-        [{ en: "Pricing", bn: "মূল্য" }, "#pricing"],
-      ],
-    ],
-    [
-      { en: "Universities", bn: "বিশ্ববিদ্যালয়" },
-      [
-        [{ en: "DU", bn: "ঢাবি" }, "#universities"],
-        [{ en: "BUET", bn: "বুয়েট" }, "#universities"],
-        [{ en: "Medical", bn: "মেডিকেল" }, "#universities"],
-        [{ en: "Engineering", bn: "ইঞ্জিনিয়ারিং" }, "#universities"],
-        [{ en: "Private", bn: "প্রাইভেট" }, "#universities"],
-      ],
-    ],
-    [
-      { en: "Company", bn: "কোম্পানি" },
-      [
-        [{ en: "About", bn: "আমাদের কথা" }, "#"],
-        [{ en: "Careers", bn: "ক্যারিয়ার" }, "#"],
-        [{ en: "Blog", bn: "ব্লগ" }, "#"],
-        [{ en: "Contact", bn: "যোগাযোগ" }, "#faq"],
-      ],
-    ],
-    [
-      { en: "Legal", bn: "আইনি" },
-      [
-        [{ en: "Privacy", bn: "প্রাইভেসি" }, "/privacy/"],
-        [{ en: "Terms", bn: "শর্তাবলি" }, "/privacy/"],
-        [{ en: "Refund policy", bn: "রিফান্ড নীতি" }, "/privacy/"],
-      ],
-    ],
-  ];
   return (
     <footer className="bg-plum-deep pb-28 text-cream sm:pb-20">
       <div className="mx-auto grid max-w-[1440px] gap-10 px-5 pt-14 lg:grid-cols-[340px_repeat(4,1fr)] lg:gap-16 lg:px-20">
@@ -858,14 +737,14 @@ function Footer() {
           <Logo small />
           <p className="mt-3 text-sm text-cream/80">{t({ en: "Admission prep that adapts to you. Made in Dhaka.", bn: "তোমার মতো করে বদলায় এমন ভর্তি প্রস্তুতি। ঢাকায় তৈরি।" })}</p>
         </div>
-        {cols.map(([h, links]) => (
-          <nav key={h.en} aria-label={t(h)}>
-            <h2 className="text-sm font-bold text-white">{t(h)}</h2>
+        {copy.footerCols.map((col) => (
+          <nav key={col.heading.en} aria-label={t(col.heading)}>
+            <h2 className="text-sm font-bold text-white">{t(col.heading)}</h2>
             <ul className="mt-2.5 space-y-2.5 text-sm text-cream/80">
-              {links.map(([l, href]) => (
-                <li key={l.en}>
-                  <a href={href} className="hover:text-white">
-                    {t(l)}
+              {col.links.map((item) => (
+                <li key={item.label.en}>
+                  <a href={item.href} className="hover:text-white">
+                    {t(item.label)}
                   </a>
                 </li>
               ))}

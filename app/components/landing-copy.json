@@ -1,0 +1,141 @@
+{
+  "faqs": [
+    {
+      "q": { "en": "Is the question bank based on real past papers?", "bn": "প্রশ্নব্যাংক কি আসল পুরনো প্রশ্ন থেকে?" },
+      "a": {
+        "en": "Yes. 18,000+ questions from DU, BUET, medical and private university papers since 2010, each checked by teachers and tagged by topic and difficulty.",
+        "bn": "হ্যাঁ। ২০১০ থেকে ঢাবি, বুয়েট, মেডিকেল ও প্রাইভেট বিশ্ববিদ্যালয়ের ১৮,০০০+ প্রশ্ন — প্রতিটি শিক্ষকের যাচাই করা, টপিক ও কঠিনতা অনুযায়ী সাজানো।"
+      }
+    },
+    {
+      "q": { "en": "Can I use Prep404 on a computer?", "bn": "কম্পিউটারে কি Prep404 চালানো যায়?" },
+      "a": {
+        "en": "Yes. Start free on the web from any browser — your progress syncs with the Android app on the same account.",
+        "bn": "হ্যাঁ। যেকোনো ব্রাউজারে ওয়েবে ফ্রি শুরু করো — একই অ্যাকাউন্টে অ্যান্ড্রয়েড অ্যাপের সাথে অগ্রগতি সিঙ্ক হবে।"
+      }
+    },
+    {
+      "q": { "en": "How do bKash and Nagad payments work?", "bn": "বিকাশ ও নগদে পেমেন্ট কীভাবে হয়?" },
+      "a": {
+        "en": "Pick a plan, pay with bKash, Nagad, Rocket or card, and your plan activates automatically. You can also send money and we match it by SMS, or a parent can pay through a share link.",
+        "bn": "প্ল্যান বেছে বিকাশ, নগদ, রকেট বা কার্ডে পে করো — প্ল্যান নিজে থেকেই চালু হবে। সেন্ড মানি করলে SMS দিয়ে মিলিয়ে নিই, অথবা অভিভাবক শেয়ার লিংকে পে করতে পারেন।"
+      }
+    },
+    {
+      "q": { "en": "Does it work offline?", "bn": "অফলাইনে কি কাজ করে?" },
+      "a": {
+        "en": "Your due review cards and downloaded question sets work offline. Results sync the next time you are online.",
+        "bn": "রিভিউ কার্ড ও ডাউনলোড করা প্রশ্নসেট অফলাইনে চলে। অনলাইনে এলে ফলাফল সিঙ্ক হয়।"
+      }
+    },
+    {
+      "q": { "en": "Is my data safe?", "bn": "আমার তথ্য কি নিরাপদ?" },
+      "a": {
+        "en": "We never sell your data. Results and chats are encrypted, and you can delete your account at any time. See our privacy policy for details.",
+        "bn": "আমরা কখনো তোমার তথ্য বিক্রি করি না। ফলাফল ও চ্যাট এনক্রিপ্টেড, যেকোনো সময় অ্যাকাউন্ট মুছে ফেলা যায়। বিস্তারিত প্রাইভেসি পলিসিতে।"
+      }
+    }
+  ],
+  "plans": [
+    {
+      "id": "free",
+      "name": { "en": "Free", "bn": "ফ্রি" },
+      "price": "৳0",
+      "per": { "en": "forever", "bn": "সবসময়" },
+      "note": { "en": "Try everything once", "bn": "সবকিছু একবার চেখে দেখো" },
+      "features": [
+        { "en": "3 model tests / month", "bn": "মাসে ৩টি মডেল টেস্ট" },
+        { "en": "Mistake Vault (50 cards)", "bn": "মিস্টেক ভল্ট (৫০ কার্ড)" },
+        { "en": "5 Bhaiya questions / day", "bn": "দিনে ৫টি ভাইয়া প্রশ্ন" },
+        { "en": "Weekly live mock", "bn": "সাপ্তাহিক লাইভ মক" }
+      ],
+      "cta": { "en": "Start free", "bn": "ফ্রি শুরু" },
+      "style": "light"
+    },
+    {
+      "id": "access",
+      "name": { "en": "Access Pass", "bn": "অ্যাক্সেস পাস" },
+      "price": "৳0",
+      "per": { "en": "need-based", "bn": "প্রয়োজনভিত্তিক" },
+      "note": { "en": "Everything in Pro Season", "bn": "প্রো সিজনের সবকিছু" },
+      "features": [
+        { "en": "Verified via school, madrasa or NGO partner", "bn": "স্কুল, মাদ্রাসা বা এনজিও পার্টনারের মাধ্যমে যাচাই" },
+        { "en": "No income questions on screen", "bn": "স্ক্রিনে আয়ের কোনো প্রশ্ন নেই" },
+        { "en": "All live mocks + national rank", "bn": "সব লাইভ মক + জাতীয় র‍্যাঙ্ক" },
+        { "en": "Unlimited Bhaiya AI", "bn": "আনলিমিটেড ভাইয়া এআই" }
+      ],
+      "cta": { "en": "Apply in 2 min", "bn": "২ মিনিটে আবেদন" },
+      "style": "green"
+    },
+    {
+      "id": "pro",
+      "name": { "en": "Pro Season", "bn": "প্রো সিজন" },
+      "price": "৳499",
+      "per": { "en": "until exam day", "bn": "পরীক্ষার দিন পর্যন্ত" },
+      "note": { "en": "Most students pick this", "bn": "বেশিরভাগ শিক্ষার্থী এটাই নেয়" },
+      "features": [
+        { "en": "Unlimited model tests", "bn": "আনলিমিটেড মডেল টেস্ট" },
+        { "en": "Unlimited Mistake Vault", "bn": "আনলিমিটেড মিস্টেক ভল্ট" },
+        { "en": "Unlimited Bhaiya AI", "bn": "আনলিমিটেড ভাইয়া এআই" },
+        { "en": "All live mocks + national rank", "bn": "সব লাইভ মক + জাতীয় র‍্যাঙ্ক" },
+        { "en": "OMR scanner", "bn": "OMR স্ক্যানার" }
+      ],
+      "cta": { "en": "Get Pro Season", "bn": "প্রো সিজন নাও" },
+      "style": "featured"
+    },
+    {
+      "id": "elite",
+      "name": { "en": "Elite", "bn": "এলিট" },
+      "price": "৳1,299",
+      "per": { "en": "until exam day", "bn": "পরীক্ষার দিন পর্যন্ত" },
+      "note": { "en": "With mentor support", "bn": "মেন্টর সাপোর্টসহ" },
+      "features": [
+        { "en": "Everything in Pro", "bn": "প্রো-এর সবকিছু" },
+        { "en": "Weekly 1:1 mentor call", "bn": "সাপ্তাহিক ১:১ মেন্টর কল" },
+        { "en": "Personal study plan review", "bn": "ব্যক্তিগত স্টাডি প্ল্যান রিভিউ" },
+        { "en": "Priority doubt solving", "bn": "অগ্রাধিকার ভিত্তিতে প্রশ্ন সমাধান" }
+      ],
+      "cta": { "en": "Talk to us", "bn": "কথা বলো" },
+      "style": "dark"
+    }
+  ],
+  "footerCols": [
+    {
+      "heading": { "en": "Product", "bn": "প্রোডাক্ট" },
+      "links": [
+        { "label": { "en": "Live exams", "bn": "লাইভ পরীক্ষা" }, "href": "#live" },
+        { "label": { "en": "Mistake Vault", "bn": "মিস্টেক ভল্ট" }, "href": "#features" },
+        { "label": { "en": "Battle", "bn": "ব্যাটল" }, "href": "#features" },
+        { "label": { "en": "Bhaiya AI", "bn": "ভাইয়া এআই" }, "href": "#features" },
+        { "label": { "en": "Pricing", "bn": "মূল্য" }, "href": "#pricing" }
+      ]
+    },
+    {
+      "heading": { "en": "Universities", "bn": "বিশ্ববিদ্যালয়" },
+      "links": [
+        { "label": { "en": "DU", "bn": "ঢাবি" }, "href": "#universities" },
+        { "label": { "en": "BUET", "bn": "বুয়েট" }, "href": "#universities" },
+        { "label": { "en": "Medical", "bn": "মেডিকেল" }, "href": "#universities" },
+        { "label": { "en": "Engineering", "bn": "ইঞ্জিনিয়ারিং" }, "href": "#universities" },
+        { "label": { "en": "Private", "bn": "প্রাইভেট" }, "href": "#universities" }
+      ]
+    },
+    {
+      "heading": { "en": "Company", "bn": "কোম্পানি" },
+      "links": [
+        { "label": { "en": "About", "bn": "আমাদের কথা" }, "href": "#" },
+        { "label": { "en": "Careers", "bn": "ক্যারিয়ার" }, "href": "#" },
+        { "label": { "en": "Blog", "bn": "ব্লগ" }, "href": "#" },
+        { "label": { "en": "Contact", "bn": "যোগাযোগ" }, "href": "#faq" }
+      ]
+    },
+    {
+      "heading": { "en": "Legal", "bn": "আইনি" },
+      "links": [
+        { "label": { "en": "Privacy", "bn": "প্রাইভেসি" }, "href": "/privacy/" },
+        { "label": { "en": "Terms", "bn": "শর্তাবলি" }, "href": "/privacy/" },
+        { "label": { "en": "Refund policy", "bn": "রিফান্ড নীতি" }, "href": "/privacy/" }
+      ]
+    }
+  ]
+}
