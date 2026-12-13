@@ -1,6 +1,7 @@
 import Link from "next/link";
 import SocraticDemo from "./components/SocraticDemo";
 import FaqSection from "./components/FaqSection";
+import PricingCards from "./components/PricingCards";
 
 export default function Home() {
   return (
@@ -320,66 +321,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            {/* Free Cadet */}
-            <div className="rounded-2xl border border-gray-800 bg-gray-900/60 p-8 flex flex-col justify-between">
-              <div>
-                <h3 className="text-xl font-bold text-white mb-2">Cadet Free</h3>
-                <div className="text-4xl font-black text-white mb-4">৳0 <span className="text-sm font-normal text-gray-400">/ forever</span></div>
-                <p className="text-xs text-gray-400 mb-6">Explore the syllabus and maintain daily problem-solving streaks.</p>
-                <ul className="space-y-3 text-sm text-gray-300 mb-8">
-                  <li className="flex items-center gap-2"><span className="text-emerald-400 font-bold">✓</span> Daily Practice Map (10 Q/day)</li>
-                  <li className="flex items-center gap-2"><span className="text-emerald-400 font-bold">✓</span> High-DPI KaTeX Math viewer</li>
-                  <li className="flex items-center gap-2"><span className="text-emerald-400 font-bold">✓</span> 3 1v1 PvP speed battles daily</li>
-                  <li className="flex items-center gap-2"><span className="text-emerald-400 font-bold">✓</span> Community discussion forum</li>
-                </ul>
-              </div>
-              <a href="#demo" className="block w-full rounded-xl border border-gray-700 bg-gray-800 py-3 text-center text-sm font-semibold text-white hover:bg-gray-700 transition">
-                Start Free Practice
-              </a>
-            </div>
-
-            {/* Delta Pro Pass (Featured) */}
-            <div className="relative rounded-2xl border-2 border-blue-500 bg-gradient-to-b from-[#131d33] to-gray-900 p-8 flex flex-col justify-between shadow-xl shadow-blue-500/20">
-              <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-blue-600 px-4 py-1 text-[11px] font-extrabold uppercase tracking-wide text-white shadow-sm">
-                Most Popular
-              </span>
-              <div>
-                <h3 className="text-xl font-bold text-white mb-2">Delta Pro Pass</h3>
-                <div className="text-4xl font-black text-white mb-4">৳499 <span className="text-sm font-normal text-gray-400">/ month</span></div>
-                <p className="text-xs text-gray-400 mb-6">The essential toolkit for serious admission candidates.</p>
-                <ul className="space-y-3 text-sm text-gray-300 mb-8">
-                  <li className="flex items-center gap-2"><span className="text-emerald-400 font-bold">✓</span> Unlimited 1v1 PvP speed battles</li>
-                  <li className="flex items-center gap-2"><span className="text-emerald-400 font-bold">✓</span> Complete 15,000+ Question Bank</li>
-                  <li className="flex items-center gap-2"><span className="text-emerald-400 font-bold">✓</span> Unlimited Socratic AI hint streams</li>
-                  <li className="flex items-center gap-2"><span className="text-emerald-400 font-bold">✓</span> FSRS Spaced Repetition memory engine</li>
-                  <li className="flex items-center gap-2"><span className="text-emerald-400 font-bold">✓</span> Negative Marking Full Mocks</li>
-                  <li className="flex items-center gap-2"><span className="text-emerald-400 font-bold">✓</span> National live percentile leaderboard</li>
-                </ul>
-              </div>
-              <a href="#demo" className="block w-full rounded-xl bg-blue-600 py-3 text-center text-sm font-bold text-white shadow-lg shadow-blue-500/30 hover:bg-blue-500 transition">
-                Upgrade to Delta Pro
-              </a>
-            </div>
-
-            {/* Omega Season Pass */}
-            <div className="rounded-2xl border border-gray-800 bg-gray-900/60 p-8 flex flex-col justify-between">
-              <div>
-                <h3 className="text-xl font-bold text-white mb-2">Omega Season Pass</h3>
-                <div className="text-4xl font-black text-white mb-4">৳1,299 <span className="text-sm font-normal text-gray-400">/ full season</span></div>
-                <p className="text-xs text-gray-400 mb-6">Complete admission cycle coverage until your final exam.</p>
-                <ul className="space-y-3 text-sm text-gray-300 mb-8">
-                  <li className="flex items-center gap-2"><span className="text-emerald-400 font-bold">✓</span> Everything in Delta Pro Pass</li>
-                  <li className="flex items-center gap-2"><span className="text-emerald-400 font-bold">✓</span> All Private Uni Archives (NSU, BRAC, IUB, AUST)</li>
-                  <li className="flex items-center gap-2"><span className="text-emerald-400 font-bold">✓</span> Readiness Analytics Gauge & Heatmap</li>
-                  <li className="flex items-center gap-2"><span className="text-emerald-400 font-bold">✓</span> Priority VIP Doubt Resolution</li>
-                </ul>
-              </div>
-              <a href="#demo" className="block w-full rounded-xl border border-purple-500/50 bg-gradient-to-r from-purple-600 to-indigo-600 py-3 text-center text-sm font-bold text-white hover:opacity-90 transition">
-                Join Omega Season
-              </a>
-            </div>
-          </div>
+          <PricingCards />
 
           <div className="mt-8 text-center text-xs text-gray-400 font-medium">
             Supported Payment Channels: <strong className="text-white">bKash Direct • Nagad • Rocket • Visa/Mastercard</strong>
