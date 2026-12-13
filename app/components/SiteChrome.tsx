@@ -9,7 +9,8 @@ type L = { en: string; bn: string };
 
 export const PAY_URL = process.env.NEXT_PUBLIC_PAY_URL || "https://pay.prep404.app";
 export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://pay.prep404.app";
-export const planHref = (plan: "free" | "access" | "pro" | "elite") => `${PAY_URL}/?plan=${plan}`;
+export const planHref = (plan: "free" | "access" | "pro" | "elite") =>
+  plan === "access" ? "/access-pass/" : `${PAY_URL}/?plan=${plan}`;
 
 export function Logo({ small }: { small?: boolean }) {
   return (
