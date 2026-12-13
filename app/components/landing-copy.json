@@ -126,7 +126,7 @@
         { "label": { "en": "About", "bn": "আমাদের কথা" }, "href": "#" },
         { "label": { "en": "Careers", "bn": "ক্যারিয়ার" }, "href": "#" },
         { "label": { "en": "Blog", "bn": "ব্লগ" }, "href": "#" },
-        { "label": { "en": "Contact", "bn": "যোগাযোগ" }, "href": "#faq" }
+        { "label": { "en": "Contact", "bn": "যোগাযোগ" }, "href": "mailto:support@prep404.com" }
       ]
     },
     {

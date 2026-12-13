@@ -399,7 +399,7 @@ function Features() {
           </Card>
         </div>
 
-        <div className="mt-12 grid items-center gap-8 rounded-[28px] bg-orange p-8 text-plum-deep lg:grid-cols-[460px_1fr] lg:gap-10 lg:p-9">
+        <div className="mt-12 grid items-center gap-8 rounded-[28px] bg-orange p-8 text-plum-deep lg:grid-cols-[minmax(0,380px)_1fr] lg:gap-10 lg:p-9">
           <div>
             <h3 className="font-display text-[28px] font-extrabold">{t({ en: "Your 90-day admission plan", bn: "তোমার ৯০ দিনের ভর্তি প্ল্যান" })}</h3>
             <p className="mt-3 leading-relaxed">
@@ -409,7 +409,7 @@ function Features() {
               })}
             </p>
           </div>
-          <ol className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          <ol className="grid grid-cols-2 gap-3 xl:grid-cols-4">
             {plan.map(([w, l], i) => (
               <li key={w} className={`rounded-2xl p-4 ${i < 2 ? "bg-white" : "bg-white/25"}`}>
                 <span className="block text-xs">{w}</span>
@@ -581,7 +581,7 @@ function mergeLivePlans(live: ApiPlan[]): Plan[] {
     return fallback;
   };
   return defaultPlans.map((p) => {
-    if (p.id === "pro") return { ...p, price: priceFor(["pro_season", "pro", "pro_monthly"], p.price) };
+    if (p.id === "pro") return { ...p, price: priceFor(["pro_season", "pro"], p.price) };
     if (p.id === "elite") return { ...p, price: priceFor(["elite", "elite_season", "omega_season"], p.price) };
     return p;
   });
