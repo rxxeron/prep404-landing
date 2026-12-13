@@ -1,0 +1,10 @@
+{
+  // Static landing site: `next build` writes ./out, served by Cloudflare as static assets.
+  "name": "prep404-landing",
+  "compatibility_date": "2026-12-08",
+  "assets": { "directory": "./out", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" },
+  "routes": [
+    { "pattern": "prep404.app", "custom_domain": true },
+    { "pattern": "www.prep404.app", "custom_domain": true }
+  ]
+}
