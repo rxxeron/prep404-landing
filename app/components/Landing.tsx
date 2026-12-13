@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import AccessBar from "./AccessBar";
 import Countdown from "./Countdown";
@@ -7,9 +8,11 @@ import FaqSection from "./FaqSection";
 import { PrefsProvider, usePrefs } from "./Prefs";
 
 type L = { en: string; bn: string };
+const bi = (en: string, bn: string): L => ({ en, bn });
 
-const PAY_URL = process.env.NEXT_PUBLIC_PAY_URL || "https://pay.prep404.com";
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://app.prep404.com";
+const PAY_URL = process.env.NEXT_PUBLIC_PAY_URL || "https://pay.prep404.app";
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://pay.prep404.app";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://api.prep404.app";
 const PLAY_URL = "https://play.google.com/store/apps/details?id=com.prep404.app";
 const planHref = (plan: "free" | "access" | "pro" | "elite") => `${PAY_URL}/?plan=${plan}`;
 
@@ -562,69 +565,109 @@ type Plan = {
   style: "light" | "green" | "featured" | "dark";
 };
 
-const plans: Plan[] = [
-  {
-    id: "free",
-    name: { en: "Free", bn: "ফ্রি" },
-    price: "৳0",
-    per: { en: "forever", bn: "সবসময়" },
-    note: { en: "Try everything once", bn: "সবকিছু একবার চেখে দেখো" },
-    features: [
-      { en: "3 model tests / month", bn: "মাসে ৩টি মডেল টেস্ট" },
-      { en: "Mistake Vault (50 cards)", bn: "মিস্টেক ভল্ট (৫০ কার্ড)" },
-      { en: "5 Bhaiya questions / day", bn: "দিনে ৫টি ভাইয়া প্রশ্ন" },
-      { en: "Weekly live mock", bn: "সাপ্তাহিক লাইভ মক" },
+type ApiPlan = { code: string; price_paisa: number | string };
+
+const makePlan = (
+  id: Plan["id"],
+  name: [string, string],
+  price: string,
+  per: [string, string],
+  note: [string, string],
+  features: [string, string][],
+  cta: [string, string],
+  style: Plan["style"],
+): Plan => ({
+  id,
+  name: bi(name[0], name[1]),
+  price,
+  per: bi(per[0], per[1]),
+  note: bi(note[0], note[1]),
+  features: features.map(([en, bn]) => bi(en, bn)),
+  cta: bi(cta[0], cta[1]),
+  style,
+});
+
+const defaultPlans: Plan[] = [
+  makePlan(
+    "free",
+    ["Free", "ফ্রি"],
+    "৳0",
+    ["forever", "সবসময়"],
+    ["Try everything once", "সবকিছু একবার চেখে দেখো"],
+    [
+      ["3 model tests / month", "মাসে ৩টি মডেল টেস্ট"],
+      ["Mistake Vault (50 cards)", "মিস্টেক ভল্ট (৫০ কার্ড)"],
+      ["5 Bhaiya questions / day", "দিনে ৫টি ভাইয়া প্রশ্ন"],
+      ["Weekly live mock", "সাপ্তাহিক লাইভ মক"],
     ],
-    cta: { en: "Start free", bn: "ফ্রি শুরু" },
-    style: "light",
-  },
-  {
-    id: "access",
-    name: { en: "Access Pass", bn: "অ্যাক্সেস পাস" },
-    price: "৳0",
-    per: { en: "need-based", bn: "প্রয়োজনভিত্তিক" },
-    note: { en: "Everything in Pro Season", bn: "প্রো সিজনের সবকিছু" },
-    features: [
-      { en: "Verified via school, madrasa or NGO partner", bn: "স্কুল, মাদ্রাসা বা এনজিও পার্টনারের মাধ্যমে যাচাই" },
-      { en: "No income questions on screen", bn: "স্ক্রিনে আয়ের কোনো প্রশ্ন নেই" },
-      { en: "All live mocks + national rank", bn: "সব লাইভ মক + জাতীয় র‍্যাঙ্ক" },
-      { en: "Unlimited Bhaiya AI", bn: "আনলিমিটেড ভাইয়া এআই" },
+    ["Start free", "ফ্রি শুরু"],
+    "light",
+  ),
+  makePlan(
+    "access",
+    ["Access Pass", "অ্যাক্সেস পাস"],
+    "৳0",
+    ["need-based", "প্রয়োজনভিত্তিক"],
+    ["Everything in Pro Season", "প্রো সিজনের সবকিছু"],
+    [
+      ["Verified via school, madrasa or NGO partner", "স্কুল, মাদ্রাসা বা এনজিও পার্টনারের মাধ্যমে যাচাই"],
+      ["No income questions on screen", "স্ক্রিনে আয়ের কোনো প্রশ্ন নেই"],
+      ["All live mocks + national rank", "সব লাইভ মক + জাতীয় র‍্যাঙ্ক"],
+      ["Unlimited Bhaiya AI", "আনলিমিটেড ভাইয়া এআই"],
     ],
-    cta: { en: "Apply in 2 min", bn: "২ মিনিটে আবেদন" },
-    style: "green",
-  },
-  {
-    id: "pro",
-    name: { en: "Pro Season", bn: "প্রো সিজন" },
-    price: "৳499",
-    per: { en: "until exam day", bn: "পরীক্ষার দিন পর্যন্ত" },
-    note: { en: "Most students pick this", bn: "বেশিরভাগ শিক্ষার্থী এটাই নেয়" },
-    features: [
-      { en: "Unlimited model tests", bn: "আনলিমিটেড মডেল টেস্ট" },
-      { en: "Unlimited Mistake Vault", bn: "আনলিমিটেড মিস্টেক ভল্ট" },
-      { en: "Unlimited Bhaiya AI", bn: "আনলিমিটেড ভাইয়া এআই" },
-      { en: "All live mocks + national rank", bn: "সব লাইভ মক + জাতীয় র‍্যাঙ্ক" },
-      { en: "OMR scanner", bn: "OMR স্ক্যানার" },
+    ["Apply in 2 min", "২ মিনিটে আবেদন"],
+    "green",
+  ),
+  makePlan(
+    "pro",
+    ["Pro Season", "প্রো সিজন"],
+    "৳499",
+    ["until exam day", "পরীক্ষার দিন পর্যন্ত"],
+    ["Most students pick this", "বেশিরভাগ শিক্ষার্থী এটাই নেয়"],
+    [
+      ["Unlimited model tests", "আনলিমিটেড মডেল টেস্ট"],
+      ["Unlimited Mistake Vault", "আনলিমিটেড মিস্টেক ভল্ট"],
+      ["Unlimited Bhaiya AI", "আনলিমিটেড ভাইয়া এআই"],
+      ["All live mocks + national rank", "সব লাইভ মক + জাতীয় র‍্যাঙ্ক"],
+      ["OMR scanner", "OMR স্ক্যানার"],
     ],
-    cta: { en: "Get Pro Season", bn: "প্রো সিজন নাও" },
-    style: "featured",
-  },
-  {
-    id: "elite",
-    name: { en: "Elite", bn: "এলিট" },
-    price: "৳1,299",
-    per: { en: "until exam day", bn: "পরীক্ষার দিন পর্যন্ত" },
-    note: { en: "With mentor support", bn: "মেন্টর সাপোর্টসহ" },
-    features: [
-      { en: "Everything in Pro", bn: "প্রো-এর সবকিছু" },
-      { en: "Weekly 1:1 mentor call", bn: "সাপ্তাহিক ১:১ মেন্টর কল" },
-      { en: "Personal study plan review", bn: "ব্যক্তিগত স্টাডি প্ল্যান রিভিউ" },
-      { en: "Priority doubt solving", bn: "অগ্রাধিকার ভিত্তিতে প্রশ্ন সমাধান" },
+    ["Get Pro Season", "প্রো সিজন নাও"],
+    "featured",
+  ),
+  makePlan(
+    "elite",
+    ["Elite", "এলিট"],
+    "৳1,299",
+    ["until exam day", "পরীক্ষার দিন পর্যন্ত"],
+    ["With mentor support", "মেন্টর সাপোর্টসহ"],
+    [
+      ["Everything in Pro", "প্রো-এর সবকিছু"],
+      ["Weekly 1:1 mentor call", "সাপ্তাহিক ১:১ মেন্টর কল"],
+      ["Personal study plan review", "ব্যক্তিগত স্টাডি প্ল্যান রিভিউ"],
+      ["Priority doubt solving", "অগ্রাধিকার ভিত্তিতে প্রশ্ন সমাধান"],
     ],
-    cta: { en: "Talk to us", bn: "কথা বলো" },
-    style: "dark",
-  },
+    ["Talk to us", "কথা বলো"],
+    "dark",
+  ),
 ];
+
+const formatTaka = (paisa: number) => `৳${Math.round(paisa / 100).toLocaleString("en-US")}`;
+
+function mergeLivePlans(live: ApiPlan[]): Plan[] {
+  const byCode = new Map(live.map((p) => [p.code.toLowerCase(), Number(p.price_paisa)]));
+  const priceFor = (keys: string[], fallback: string) => {
+    for (const k of keys) {
+      const val = byCode.get(k);
+      if (val !== undefined && Number.isFinite(val)) return formatTaka(val);
+    }
+    return fallback;
+  };
+  return defaultPlans.map((p) => {
+    if (p.id === "pro") return { ...p, price: priceFor(["pro_season", "pro", "pro_monthly"], p.price) };
+    if (p.id === "elite") return { ...p, price: priceFor(["elite", "elite_season", "omega_season"], p.price) };
+    return p;
+  });
+}
 
 function PlanCard({ p }: { p: Plan }) {
   const { t } = usePrefs();
@@ -669,6 +712,19 @@ function PlanCard({ p }: { p: Plan }) {
 
 function Pricing() {
   const { t } = usePrefs();
+  const [plans, setPlans] = useState<Plan[]>(defaultPlans);
+
+  useEffect(() => {
+    const ctl = new AbortController();
+    fetch(`${API_URL}/api/v2/billing/plans`, { signal: ctl.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { plans?: ApiPlan[] } | null) => {
+        if (d?.plans?.length) setPlans(mergeLivePlans(d.plans));
+      })
+      .catch(() => {});
+    return () => ctl.abort();
+  }, []);
+
   return (
     <section id="pricing" aria-labelledby="pricing-title" className="bg-bg-alt">
       <div className="mx-auto max-w-[1440px] px-5 py-20 lg:px-20 lg:py-24">
