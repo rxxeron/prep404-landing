@@ -37,17 +37,29 @@ export function getConsent(): Consent | null {
   }
 }
 
+function stopCollection() {
+  ph?.opt_out_capturing();
+  if (typeof window !== "undefined" && GA_ID) {
+    const w = window as GtagWin;
+    Reflect.set(w, `ga-disable-${GA_ID}`, true);
+    w.gtag?.("consent", "update", { analytics_storage: "denied" });
+  }
+}
+
 export function setConsent(c: Consent) {
   try {
     localStorage.setItem(CONSENT_KEY, c);
   } catch {}
   if (c === "all") void boot();
-  else ph?.opt_out_capturing();
+  else stopCollection();
 }
 
 /** Landing calls this so GA4 is only ever active on the landing route (`/`). */
 export function enableGa(enabled = true) {
   gaWanted = enabled;
+  if (enabled && typeof window !== "undefined" && getConsent() === "all") {
+    void boot();
+  }
 }
 
 function clean(props: Props) {
@@ -60,14 +72,19 @@ function bindStorageRevocation() {
   if (storageBound || typeof window === "undefined") return;
   storageBound = true;
   window.addEventListener("storage", (e) => {
-    if (e.key === CONSENT_KEY && e.newValue !== "all") ph?.opt_out_capturing();
+    if (e.key === CONSENT_KEY && e.newValue !== "all") stopCollection();
   });
 }
 
 function loadGa() {
-  if (gaLoaded || !GA_ID) return;
-  gaLoaded = true;
+  if (!GA_ID) return;
   const w = window as GtagWin;
+  Reflect.set(w, `ga-disable-${GA_ID}`, false);
+  if (gaLoaded) {
+    w.gtag?.("consent", "update", { analytics_storage: "granted" });
+    return;
+  }
+  gaLoaded = true;
   const s = document.createElement("script");
   s.async = true;
   s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`;
@@ -83,11 +100,12 @@ function loadGa() {
 
 /** Loads PostHog (and GA4 when enabled and an ID is set) — only after consent. */
 export async function boot() {
-  if (ready || booting || typeof window === "undefined" || getConsent() !== "all") return;
+  if (typeof window === "undefined" || getConsent() !== "all") return;
   bindStorageRevocation();
+  if (gaWanted) loadGa();
+  if (ready || booting) return;
   booting = true;
   try {
-    if (gaWanted) loadGa();
     if (POSTHOG_KEY) {
       const { default: posthog } = await import("posthog-js");
       if (getConsent() !== "all") return;
@@ -118,6 +136,7 @@ export function track(event: AnalyticsEvent, props: Props = {}) {
   if (typeof window === "undefined" || getConsent() !== "all") return;
   if (!ready) {
     queue.push([event, props]);
+    if (!booting) void boot();
     return;
   }
   const p = clean(props);

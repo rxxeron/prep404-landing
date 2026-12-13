@@ -55,6 +55,10 @@ function Form() {
       consent: f.get("consent") === "on",
       lang,
     };
+    if (body.full_name.length < 2 || body.institution.length < 2) {
+      setError(t({ en: "Enter your full name and school, college, or madrasa name.", bn: "তোমার পুরো নাম এবং স্কুল, কলেজ বা মাদ্রাসার নাম দাও।" }));
+      return;
+    }
     if (!validPhone(phone)) {
       setError(t({ en: "Enter an 11-digit Bangladeshi mobile number, like 017XXXXXXXX.", bn: "১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর দাও, যেমন ০১৭XXXXXXXX।" }));
       return;
