@@ -35,7 +35,7 @@ const services = [
 
 export default function DocsPage() {
   return (
-    <SiteShell>
+    <SiteShell contentLang="en">
       <DocHero
         eyebrow="Docs · Updated December 2026"
         title="How Prep404 works"

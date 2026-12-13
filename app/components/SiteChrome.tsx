@@ -110,15 +110,15 @@ export function Footer() {
 }
 
 /** Header, footer, skip link and access bar shared by every page (Figma W1). */
-export function SiteShell({ children }: { children: React.ReactNode }) {
+export function SiteShell({ children, contentLang }: { children: React.ReactNode; contentLang?: "en" | "bn" }) {
   return (
     <PrefsProvider>
-      <ShellInner>{children}</ShellInner>
+      <ShellInner contentLang={contentLang}>{children}</ShellInner>
     </PrefsProvider>
   );
 }
 
-function ShellInner({ children }: { children: React.ReactNode }) {
+function ShellInner({ children, contentLang }: { children: React.ReactNode; contentLang?: "en" | "bn" }) {
   const { t } = usePrefs();
   return (
     <>
@@ -126,7 +126,7 @@ function ShellInner({ children }: { children: React.ReactNode }) {
         {t({ en: "Skip to content", bn: "মূল অংশে যাও" })}
       </a>
       <Nav />
-      <main id="main" tabIndex={-1}>
+      <main id="main" lang={contentLang} tabIndex={-1}>
         {children}
       </main>
       <Footer />

@@ -39,7 +39,7 @@ export function DocSection({ id, eyebrow, title, children }: { id: string; eyebr
     <section id={id} className="scroll-mt-28 rounded-3xl border border-line bg-surface p-6 sm:p-8">
       {eyebrow && <p className="text-xs font-bold tracking-[0.12em] text-accent uppercase">{eyebrow}</p>}
       <h2 className="mt-1 mb-4 font-display text-2xl font-extrabold text-ink sm:text-3xl">{title}</h2>
-      <div className="space-y-4 text-[15px] leading-relaxed text-ink-2">{children}</div>
+      <div className="space-y-4 text-[0.9375rem] leading-relaxed text-ink-2">{children}</div>
     </section>
   );
 }

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function DeleteAccountPage() {
   return (
-    <SiteShell>
+    <SiteShell contentLang="en">
       <DocHero
         eyebrow="Account · Data deletion"
         title="Delete your Prep404 account"

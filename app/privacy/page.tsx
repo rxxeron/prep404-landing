@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <SiteShell>
+    <SiteShell contentLang="en">
       <DocHero
         eyebrow="Legal · App Store & Play Store compliant"
         title="Privacy Policy"
