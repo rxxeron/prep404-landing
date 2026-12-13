@@ -103,29 +103,30 @@
     {
       "heading": { "en": "Product", "bn": "প্রোডাক্ট" },
       "links": [
-        { "label": { "en": "Live exams", "bn": "লাইভ পরীক্ষা" }, "href": "#live" },
-        { "label": { "en": "Mistake Vault", "bn": "মিস্টেক ভল্ট" }, "href": "#features" },
-        { "label": { "en": "Battle", "bn": "ব্যাটল" }, "href": "#features" },
-        { "label": { "en": "Bhaiya AI", "bn": "ভাইয়া এআই" }, "href": "#features" },
-        { "label": { "en": "Pricing", "bn": "মূল্য" }, "href": "#pricing" }
+        { "label": { "en": "Live exams", "bn": "লাইভ পরীক্ষা" }, "href": "/#live" },
+        { "label": { "en": "Mistake Vault", "bn": "মিস্টেক ভল্ট" }, "href": "/#features" },
+        { "label": { "en": "Battle", "bn": "ব্যাটল" }, "href": "/#features" },
+        { "label": { "en": "Bhaiya AI", "bn": "ভাইয়া এআই" }, "href": "/#features" },
+        { "label": { "en": "Pricing", "bn": "মূল্য" }, "href": "/#pricing" }
       ]
     },
     {
       "heading": { "en": "Universities", "bn": "বিশ্ববিদ্যালয়" },
       "links": [
-        { "label": { "en": "DU", "bn": "ঢাবি" }, "href": "#universities" },
-        { "label": { "en": "BUET", "bn": "বুয়েট" }, "href": "#universities" },
-        { "label": { "en": "Medical", "bn": "মেডিকেল" }, "href": "#universities" },
-        { "label": { "en": "Engineering", "bn": "ইঞ্জিনিয়ারিং" }, "href": "#universities" },
-        { "label": { "en": "Private", "bn": "প্রাইভেট" }, "href": "#universities" }
+        { "label": { "en": "DU", "bn": "ঢাবি" }, "href": "/#universities" },
+        { "label": { "en": "BUET", "bn": "বুয়েট" }, "href": "/#universities" },
+        { "label": { "en": "Medical", "bn": "মেডিকেল" }, "href": "/#universities" },
+        { "label": { "en": "Engineering", "bn": "ইঞ্জিনিয়ারিং" }, "href": "/#universities" },
+        { "label": { "en": "Private", "bn": "প্রাইভেট" }, "href": "/#universities" }
       ]
     },
     {
       "heading": { "en": "Company", "bn": "কোম্পানি" },
       "links": [
-        { "label": { "en": "About", "bn": "আমাদের কথা" }, "href": "#" },
-        { "label": { "en": "Careers", "bn": "ক্যারিয়ার" }, "href": "#" },
-        { "label": { "en": "Blog", "bn": "ব্লগ" }, "href": "#" },
+        { "label": { "en": "How Prep404 works", "bn": "Prep404 যেভাবে কাজ করে" }, "href": "/docs/" },
+        { "label": { "en": "About", "bn": "আমাদের কথা" }, "href": "/#" },
+        { "label": { "en": "Careers", "bn": "ক্যারিয়ার" }, "href": "/#" },
+        { "label": { "en": "Blog", "bn": "ব্লগ" }, "href": "/#" },
         { "label": { "en": "Contact", "bn": "যোগাযোগ" }, "href": "mailto:support@prep404.com" }
       ]
     },
@@ -134,7 +135,8 @@
       "links": [
         { "label": { "en": "Privacy", "bn": "প্রাইভেসি" }, "href": "/privacy/" },
         { "label": { "en": "Terms", "bn": "শর্তাবলি" }, "href": "/privacy/" },
-        { "label": { "en": "Refund policy", "bn": "রিফান্ড নীতি" }, "href": "/privacy/" }
+        { "label": { "en": "Refund policy", "bn": "রিফান্ড নীতি" }, "href": "/privacy/" },
+        { "label": { "en": "Delete account", "bn": "অ্যাকাউন্ট মুছুন" }, "href": "/delete-account/" }
       ]
     }
   ]
