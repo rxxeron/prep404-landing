@@ -10,9 +10,9 @@ type L = { en: string; bn: string };
 const SUPABASE_URL = (process.env.NEXT_PUBLIC_SUPABASE_URL || "").replace(/\/+$/, "");
 const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
 
-/** 01XXXXXXXXX, accepting +880 / 880 / spaces / dashes. */
+/** 01XXXXXXXXX, accepting Bengali digits, +880 / 880 / spaces / dashes. */
 function normalizeBdPhone(raw: string) {
-  let d = raw.replace(/\D/g, "");
+  let d = raw.replace(/[০-৯]/g, (c) => String(c.charCodeAt(0) - 0x09e6)).replace(/\D/g, "");
   if (d.startsWith("880")) d = d.slice(2);
   return d;
 }
