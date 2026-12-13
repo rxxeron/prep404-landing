@@ -8,9 +8,12 @@ import copy from "./landing-copy.json";
 type L = { en: string; bn: string };
 
 export const PAY_URL = process.env.NEXT_PUBLIC_PAY_URL || "https://pay.prep404.app";
-export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://pay.prep404.app";
-export const planHref = (plan: "free" | "access" | "pro" | "elite") =>
-  plan === "access" ? "/access-pass/" : `${PAY_URL}/?plan=${plan}`;
+export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://app.prep404.app";
+export const planHref = (plan: "free" | "access" | "pro" | "elite") => {
+  if (plan === "access") return "/access-pass/";
+  if (plan === "free") return APP_URL;
+  return `${PAY_URL}/?plan=${plan}`;
+};
 
 export function Logo({ small }: { small?: boolean }) {
   return (
@@ -66,7 +69,7 @@ function Nav() {
           <a href={APP_URL} className="hidden text-[15px] font-semibold text-white sm:inline">
             {t({ en: "Log in", bn: "লগ ইন" })}
           </a>
-          <a href={planHref("free")} className="inline-flex min-h-[42px] items-center rounded-xl bg-orange px-4 font-display text-[15px] font-bold text-plum-deep">
+          <a href={planHref("free")} data-plan="free" className="inline-flex min-h-[42px] items-center rounded-xl bg-orange px-4 font-display text-[15px] font-bold text-plum-deep">
             {t({ en: "Start free", bn: "ফ্রি শুরু" })}
           </a>
         </div>

@@ -44,10 +44,12 @@ export default function ConsentBanner({ ga = false }: { ga?: boolean }) {
       const a = (e.target as Element | null)?.closest?.("a");
       const href = a?.getAttribute("href");
       if (!href) return;
-      let plan: string | null = null;
-      try {
-        plan = href.startsWith("/access-pass") ? "access" : new URL(href, location.href).searchParams.get("plan");
-      } catch {}
+      let plan: string | null = a?.getAttribute("data-plan")?.trim() || null;
+      if (!plan) {
+        try {
+          plan = href.startsWith("/access-pass") ? "access" : new URL(href, location.href).searchParams.get("plan");
+        } catch {}
+      }
       if (plan) track("landing_cta_clicked", { plan });
     };
     document.addEventListener("click", onClick, true);
