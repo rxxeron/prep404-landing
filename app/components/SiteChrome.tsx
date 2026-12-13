@@ -9,8 +9,11 @@ type L = { en: string; bn: string };
 
 export const PAY_URL = process.env.NEXT_PUBLIC_PAY_URL || "https://pay.prep404.app";
 export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://app.prep404.app";
-export const planHref = (plan: "free" | "access" | "pro" | "elite") =>
-  plan === "access" ? "/access-pass/" : plan === "free" ? APP_URL : `${PAY_URL}/?plan=${plan}`;
+export const planHref = (plan: "free" | "access" | "pro" | "elite") => {
+  if (plan === "access") return "/access-pass/";
+  if (plan === "free") return APP_URL;
+  return `${PAY_URL}/?plan=${plan}`;
+};
 
 export function Logo({ small }: { small?: boolean }) {
   return (
