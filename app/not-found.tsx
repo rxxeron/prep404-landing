@@ -8,7 +8,7 @@ export default function LandingNotFound() {
         <div className="mx-auto max-w-2xl rounded-[28px] border border-plum-deep/10 bg-white p-8 text-center shadow-sm sm:p-12">
           <div className="mx-auto inline-flex items-baseline gap-2 rounded-2xl border border-orange/25 bg-[#FFF3E6] px-7 py-3.5">
             <span className="font-display text-5xl font-extrabold tracking-tight text-plum-deep sm:text-6xl">4</span>
-            <span className="font-display text-5xl font-extrabold tracking-tight text-orange sm:text-6xl">04</span>
+            <span className="font-display text-5xl font-extrabold tracking-tight text-[var(--orange-ink)] sm:text-6xl">04</span>
           </div>
 
           <p className="mt-6 text-xs font-extrabold uppercase tracking-[0.16em] text-[var(--orange-ink)]">
