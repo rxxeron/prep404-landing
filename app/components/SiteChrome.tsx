@@ -17,15 +17,11 @@ export const planHref = (plan: "free" | "access" | "pro" | "elite") => {
 
 export function Logo({ small }: { small?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-2.5">
-      <span
-        aria-hidden
-        className={`flex items-center justify-center rounded-[10px] bg-orange font-display font-extrabold text-plum-deep ${small ? "h-8 w-8 text-lg" : "h-9 w-9 text-xl"}`}
-      >
-        4
-      </span>
-      <span className={`font-display font-extrabold text-white ${small ? "text-xl" : "text-[22px]"}`}>Prep404</span>
-    </span>
+    <img
+      src="/prep404_horizontal_light_text.png"
+      alt="Prep404"
+      className={small ? "h-9 w-auto object-contain" : "h-11 w-auto object-contain"}
+    />
   );
 }
 
