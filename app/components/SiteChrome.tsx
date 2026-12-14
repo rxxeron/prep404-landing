@@ -9,6 +9,7 @@ type L = { en: string; bn: string };
 
 export const PAY_URL = process.env.NEXT_PUBLIC_PAY_URL || "https://pay.prep404.app";
 export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://app.prep404.app";
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 export const planHref = (plan: "free" | "access" | "pro" | "elite") => {
   if (plan === "access") return "/access-pass/";
   if (plan === "free") return APP_URL;
@@ -18,7 +19,7 @@ export const planHref = (plan: "free" | "access" | "pro" | "elite") => {
 export function Logo({ small }: { small?: boolean }) {
   return (
     <img
-      src="/prep404_horizontal_light_text.png"
+      src={`${BASE_PATH}/prep404_horizontal_light_text.png`}
       alt="Prep404"
       className={small ? "h-9 w-auto object-contain" : "h-11 w-auto object-contain"}
     />

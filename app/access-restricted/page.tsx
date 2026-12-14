@@ -3,7 +3,7 @@ import { APP_URL, SiteShell } from "../components/SiteChrome";
 
 export default function LandingAccessRestrictedPage() {
   return (
-    <SiteShell>
+    <SiteShell contentLang="en">
       <section className="bg-cream px-5 py-20 text-plum-deep lg:px-20">
         <div className="mx-auto max-w-2xl rounded-[28px] border border-plum-deep/10 bg-white p-8 shadow-sm sm:p-12">
           <div className="flex items-start gap-4">

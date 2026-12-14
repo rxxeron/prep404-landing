@@ -3,7 +3,7 @@ import { APP_URL, SiteShell } from "./components/SiteChrome";
 
 export default function LandingNotFound() {
   return (
-    <SiteShell>
+    <SiteShell contentLang="en">
       <section className="bg-cream px-5 py-20 text-plum-deep lg:px-20">
         <div className="mx-auto max-w-2xl rounded-[28px] border border-plum-deep/10 bg-white p-8 text-center shadow-sm sm:p-12">
           <div className="mx-auto inline-flex items-baseline gap-2 rounded-2xl border border-orange/25 bg-[#FFF3E6] px-7 py-3.5">
@@ -11,7 +11,7 @@ export default function LandingNotFound() {
             <span className="font-display text-5xl font-extrabold tracking-tight text-orange sm:text-6xl">04</span>
           </div>
 
-          <p className="mt-6 text-xs font-extrabold uppercase tracking-[0.16em] text-orange">
+          <p className="mt-6 text-xs font-extrabold uppercase tracking-[0.16em] text-[var(--orange-ink)]">
             Page not found
           </p>
           <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-plum-deep sm:text-4xl">
