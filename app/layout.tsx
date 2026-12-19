@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, DM_Sans, Hind_Siliguri } from "next/font/google";
 import "./globals.css";
 import ConsentBanner from "./components/ConsentBanner";
+import { ObservabilityBootstrap } from "./components/ObservabilityBootstrap";
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
 const dm = DM_Sans({ subsets: ["latin"], variable: "--font-dm", display: "swap" });
@@ -28,7 +29,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <script dangerouslySetInnerHTML={{ __html: prefsScript }} />
       </head>
-      <body className="min-h-screen bg-bg font-body text-ink antialiased">{children}
+      <body className="min-h-screen bg-bg font-body text-ink antialiased"><ObservabilityBootstrap />{children}
         <ConsentBanner ga />
       </body>
     </html>
