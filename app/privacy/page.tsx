@@ -179,7 +179,7 @@ export default function PrivacyPolicyPage() {
             <ul className="list-disc list-inside space-y-2 text-sm text-ink-2 leading-relaxed marker:text-orange">
               <li><strong>Account Deletion:</strong> You can delete your account at any time in the app (Profile → Delete Account), which takes effect immediately, or by email as described below. See <a href="/delete-account/" className="font-semibold text-accent underline underline-offset-2">how to delete your account</a>.</li>
               <li><strong>Data Export:</strong> You may request a machine-readable archive (JSON) of your practice question attempts and exam results.</li>
-              <li><strong>How to Submit:</strong> Send an email from your registered address or stating your registered phone number to <a href="mailto:privacy@prep404.com" className="font-semibold text-accent underline underline-offset-2">privacy@prep404.com</a> with the subject line <em>&quot;Account Deletion Request&quot;</em>. All identifying records will be purged within 7 business days.</li>
+              <li><strong>How to Submit:</strong> Send an email from your registered address or stating your registered phone number to <a href="mailto:privacy@prep404.app" className="font-semibold text-accent underline underline-offset-2">privacy@prep404.app</a> with the subject line <em>&quot;Account Deletion Request&quot;</em>. All identifying records will be purged within 7 business days.</li>
             </ul>
           </section>
 
@@ -213,8 +213,8 @@ export default function PrivacyPolicyPage() {
             </p>
             <div className="rounded-2xl border border-line bg-bg p-5 text-sm space-y-1.5 text-ink-2">
               <div><strong>Entity:</strong> Prep404 Technologies Ltd.</div>
-              <div><strong>Email:</strong> <a href="mailto:privacy@prep404.com" className="font-semibold text-accent underline underline-offset-2">privacy@prep404.com</a></div>
-              <div><strong>Support Desk:</strong> <a href="mailto:support@prep404.com" className="font-semibold text-accent underline underline-offset-2">support@prep404.com</a></div>
+              <div><strong>Email:</strong> <a href="mailto:privacy@prep404.app" className="font-semibold text-accent underline underline-offset-2">privacy@prep404.app</a></div>
+              <div><strong>Support Desk:</strong> <a href="mailto:support@prep404.app" className="font-semibold text-accent underline underline-offset-2">support@prep404.app</a></div>
               <div><strong>Location:</strong> Dhaka, Bangladesh</div>
             </div>
           </section>
