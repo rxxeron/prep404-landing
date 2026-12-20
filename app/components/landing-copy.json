@@ -70,7 +70,7 @@
     {
       "id": "pro",
       "name": { "en": "Pro Season", "bn": "প্রো সিজন" },
-      "price": "৳499",
+      "price": "৳1,499",
       "per": { "en": "until exam day", "bn": "পরীক্ষার দিন পর্যন্ত" },
       "note": { "en": "Most students pick this", "bn": "বেশিরভাগ শিক্ষার্থী এটাই নেয়" },
       "features": [
@@ -86,7 +86,7 @@
     {
       "id": "elite",
       "name": { "en": "Elite", "bn": "এলিট" },
-      "price": "৳1,299",
+      "price": "৳2,499",
       "per": { "en": "until exam day", "bn": "পরীক্ষার দিন পর্যন্ত" },
       "note": { "en": "With mentor support", "bn": "মেন্টর সাপোর্টসহ" },
       "features": [
@@ -124,9 +124,9 @@
       "heading": { "en": "Company", "bn": "কোম্পানি" },
       "links": [
         { "label": { "en": "How Prep404 works", "bn": "Prep404 যেভাবে কাজ করে" }, "href": "/docs/" },
-        { "label": { "en": "About", "bn": "আমাদের কথা" }, "href": "/#" },
-        { "label": { "en": "Careers", "bn": "ক্যারিয়ার" }, "href": "/#" },
-        { "label": { "en": "Blog", "bn": "ব্লগ" }, "href": "/#" },
+        { "label": { "en": "About", "bn": "আমাদের কথা" }, "href": "/docs/" },
+        { "label": { "en": "Careers", "bn": "ক্যারিয়ার" }, "href": "mailto:support@prep404.app?subject=Careers%20at%20Prep404" },
+        { "label": { "en": "Access Pass", "bn": "অ্যাক্সেস পাস" }, "href": "/access-pass/" },
         { "label": { "en": "Contact", "bn": "যোগাযোগ" }, "href": "mailto:support@prep404.app" }
       ]
     },
@@ -134,8 +134,8 @@
       "heading": { "en": "Legal", "bn": "আইনি" },
       "links": [
         { "label": { "en": "Privacy", "bn": "প্রাইভেসি" }, "href": "/privacy/" },
-        { "label": { "en": "Terms", "bn": "শর্তাবলি" }, "href": "/privacy/" },
-        { "label": { "en": "Refund policy", "bn": "রিফান্ড নীতি" }, "href": "/privacy/" },
+        { "label": { "en": "Terms", "bn": "শর্তাবলি" }, "href": "/terms/" },
+        { "label": { "en": "Refund policy", "bn": "রিফান্ড নীতি" }, "href": "/refund/" },
         { "label": { "en": "Delete account", "bn": "অ্যাকাউন্ট মুছুন" }, "href": "/delete-account/" }
       ]
     }
