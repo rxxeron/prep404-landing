@@ -512,7 +512,7 @@ function mergeLivePlans(live: ApiPlan[]): Plan[] {
   };
   return defaultPlans.map((p) => {
     if (p.id === "pro") return { ...p, price: priceFor(["pro_season", "pro"], p.price) };
-    if (p.id === "elite") return { ...p, price: priceFor(["elite", "elite_season", "omega_season"], p.price) };
+    if (p.id === "elite") return { ...p, price: priceFor(["varsity_elite_season", "elite", "elite_season", "omega_season"], p.price) };
     return p;
   });
 }

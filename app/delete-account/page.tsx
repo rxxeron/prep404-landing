@@ -31,10 +31,10 @@ export default function DeleteAccountPage() {
           <p>
             Email{" "}
             <a
-              href="mailto:privacy@prep404.com?subject=Account%20Deletion%20Request"
+              href="mailto:privacy@prep404.app?subject=Account%20Deletion%20Request"
               className="font-semibold text-accent underline underline-offset-2"
             >
-              privacy@prep404.com
+              privacy@prep404.app
             </a>{" "}
             with the subject “Account Deletion Request”. Send it from the email address or include the phone
             number you signed up with. We may ask you to verify the account is yours, and complete email requests

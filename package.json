@@ -9,8 +9,9 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@sentry/browser": "^11.28.0",
     "next": "16.5.1",
-    "posthog-js": "^1.458.9",
+    "posthog-js": "^1.467.2",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },
