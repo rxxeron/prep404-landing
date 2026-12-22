@@ -7,8 +7,7 @@ import { SiteShell } from "./SiteChrome";
 
 type L = { en: string; bn: string };
 
-const SUPABASE_URL = (process.env.NEXT_PUBLIC_SUPABASE_URL || "").replace(/\/+$/, "");
-const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
+const API_URL = (process.env.NEXT_PUBLIC_API_URL || "https://api.prep404.app").replace(/\/+$/, "");
 
 /** 01XXXXXXXXX, accepting Bengali digits, +880 / 880 / spaces / dashes. */
 function normalizeBdPhone(raw: string) {
@@ -63,19 +62,12 @@ function Form() {
       setError(t({ en: "Enter an 11-digit Bangladeshi mobile number, like 017XXXXXXXX.", bn: "১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর দাও, যেমন ০১৭XXXXXXXX।" }));
       return;
     }
-    if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
-      setError(t({ en: "Applications are not open on this site yet. Please try again later.", bn: "এই সাইটে এখনো আবেদন চালু হয়নি। পরে আবার চেষ্টা করো।" }));
-      return;
-    }
     setState("sending");
     try {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/access_pass_applications`, {
+      const res = await fetch(`${API_URL}/api/v2/billing/access-pass`, {
         method: "POST",
         headers: {
-          apikey: SUPABASE_ANON_KEY,
-          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
           "Content-Type": "application/json",
-          Prefer: "return=minimal",
         },
         body: JSON.stringify(body),
       });

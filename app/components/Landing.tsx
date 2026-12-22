@@ -10,7 +10,6 @@ import copy from "./landing-copy.json";
 type L = { en: string; bn: string };
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://api.prep404.app";
-const PLAY_URL = "https://play.google.com/store/apps/details?id=com.prep404.app";
 
 /* ---------- shared bits ---------- */
 
@@ -68,8 +67,8 @@ function PhoneMock() {
             <span className="inline-flex items-center gap-1.5 rounded-full bg-orange/15 px-3 py-1 text-[10px] font-bold text-[#c2410c]">
               <span className="pulse-dot h-2 w-2 rounded-full bg-[#e5484d]" /> LIVE IN 02:14:33
             </span>
-            <p className="mt-2 text-[13px] font-bold">DU Ka Unit — Full Model #7</p>
-            <p className="mt-1 text-[11px] text-[#5d4656]">4,812 seats booked</p>
+            <p className="mt-2 text-[13px] font-bold">AUST Engineering — Official Model</p>
+            <p className="mt-1 text-[11px] text-[#5d4656]">Daily live window · 10 AM – 10 PM</p>
           </div>
           <div className={`${row} flex items-center gap-2.5 p-3.5 text-xs font-semibold`}>
             <span className="h-7 w-7 rounded-lg bg-orange/15" /> Mistake Vault · 38
@@ -115,9 +114,9 @@ function PhoneMock() {
 function Hero() {
   const { t } = usePrefs();
   const stats: [string, L][] = [
-    ["4.8★", { en: "Play Store", bn: "প্লে স্টোর" }],
-    ["120k+", { en: "students", bn: "শিক্ষার্থী" }],
-    ["2.4M", { en: "questions solved", bn: "প্রশ্ন সমাধান" }],
+    ["168k+", { en: "verified questions", bn: "যাচাইকৃত প্রশ্ন" }],
+    ["208", { en: "atomic HSC topics", bn: "একক HSC টপিক" }],
+    ["12", { en: "university tracks", bn: "বিশ্ববিদ্যালয় ট্র্যাক" }],
   ];
   return (
     <section aria-labelledby="hero-title" className="overflow-hidden bg-gradient-to-b from-plum-deep to-plum text-white">
@@ -125,7 +124,7 @@ function Hero() {
         <div>
           <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-2 text-xs font-semibold text-cream ring-1 ring-white/15">
             <span className="pulse-dot h-2 w-2 rounded-full bg-sun" aria-hidden />
-            {t({ en: "Admission 2027 season is live · 38 universities", bn: "ভর্তি ২০২৭ সিজন চলছে · ৩৮টি বিশ্ববিদ্যালয়" })}
+            {t({ en: "Admission 2027 season is live · 168k+ HSC & Admission questions", bn: "ভর্তি ২০২৭ সিজন চলছে · ১.৬৮ লক্ষ+ HSC ও ভর্তি প্রশ্ন" })}
           </p>
           <h1 id="hero-title" className="mt-7 font-display text-[40px] leading-[1.08] font-extrabold tracking-tight sm:text-[56px] lg:text-[64px]">
             {t({ en: "Crack your admission test.", bn: "ভর্তি পরীক্ষায় টিকে যাও।" })}
@@ -142,8 +141,8 @@ function Hero() {
             <a href={planHref("free")} data-plan="free" className={btnPrimary}>
               {t({ en: "Take a free mock now", bn: "এখনই ফ্রি মক দাও" })}
             </a>
-            <a href={PLAY_URL} className={btnGhostDark}>
-              {t({ en: "Get the Android app", bn: "অ্যান্ড্রয়েড অ্যাপ নাও" })}
+            <a href="#live" className={btnGhostDark}>
+              {t({ en: "See live exams", bn: "লাইভ পরীক্ষা দেখো" })}
             </a>
           </div>
           <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2">
@@ -408,12 +407,12 @@ function LiveBand() {
             {t({ en: "NEXT LIVE MOCK", bn: "পরের লাইভ মক" })}
           </p>
           <h2 id="live-title" className="mt-2.5 font-display text-[30px] font-extrabold">
-            {t({ en: "DU Ka Unit — Full Model #7", bn: "ঢাবি ক ইউনিট — ফুল মডেল #৭" })}
+            {t({ en: "AUST Engineering — Official Model Test", bn: "আহছানউল্লাহ ইঞ্জিনিয়ারিং — অফিসিয়াল মডেল টেস্ট" })}
           </h2>
           <p className="mt-2.5 text-cream/80">
             {t({
-              en: "Friday 9:00 PM · 100 marks · 60 minutes · 4,812 booked",
-              bn: "শুক্রবার রাত ৯টা · ১০০ নম্বর · ৬০ মিনিট · ৪,৮১২ জন বুক করেছে",
+              en: "Daily Live Window · 10:00 AM – 10:00 PM · Instant National Rank",
+              bn: "প্রতিদিন লাইভ স্লট · সকাল ১০টা – রাত ১০টা · তাৎক্ষণিক জাতীয় র‍্যাঙ্ক",
             })}
           </p>
         </div>
@@ -459,7 +458,7 @@ function Testimonials() {
         <div className="text-center">
           <Eyebrow>{t({ en: "Students who made it", bn: "যারা পেরেছে" })}</Eyebrow>
           <h2 id="t-title" className="mt-3 font-display text-3xl font-extrabold tracking-tight text-ink lg:text-[40px]">
-            {t({ en: "Last season, 3,200+ Prep404 students got a seat", bn: "গত সিজনে ৩,২০০+ Prep404 শিক্ষার্থী সিট পেয়েছে" })}
+            {t({ en: "Built with Bangladesh’s admission candidates", bn: "বাংলাদেশের ভর্তি পরীক্ষার্থীদের সাথে তৈরি" })}
           </h2>
         </div>
         <ul className="mt-10 grid items-start gap-6 md:grid-cols-3">
@@ -645,14 +644,14 @@ function FinalCta() {
           {t({ en: "Your seat is waiting.", bn: "তোমার সিট অপেক্ষা করছে।" })}
         </h2>
         <p className="mt-4 text-lg">
-          {t({ en: "Join 120,000 students preparing smarter, not longer.", bn: "১,২০,০০০ শিক্ষার্থীর সাথে যোগ দাও — বেশি না, স্মার্টভাবে পড়ো।" })}
+          {t({ en: "Start practising smarter, not longer — free on the web.", bn: "বেশি না, স্মার্টভাবে প্রস্তুতি শুরু করো — ওয়েবে ফ্রিতে।" })}
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-3.5">
           <a href={planHref("free")} data-plan="free" className="inline-flex min-h-12 items-center rounded-2xl bg-plum-deep px-6 font-display font-bold text-white">
             {t({ en: "Start free on web", bn: "ওয়েবে ফ্রি শুরু" })}
           </a>
-          <a href={PLAY_URL} className="inline-flex min-h-12 items-center rounded-2xl border-2 border-plum-deep px-6 font-display font-bold">
-            {t({ en: "Get the Android app", bn: "অ্যান্ড্রয়েড অ্যাপ নাও" })}
+          <a href={planHref("access")} className="inline-flex min-h-12 items-center rounded-2xl border-2 border-plum-deep px-6 font-display font-bold">
+            {t({ en: "Apply for free Access Pass", bn: "ফ্রি অ্যাক্সেস পাস আবেদন" })}
           </a>
         </div>
       </div>
