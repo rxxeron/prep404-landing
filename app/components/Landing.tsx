@@ -114,8 +114,8 @@ function PhoneMock() {
 function Hero() {
   const { t } = usePrefs();
   const stats: [string, L][] = [
-    ["168k+", { en: "verified questions", bn: "যাচাইকৃত প্রশ্ন" }],
-    ["208", { en: "atomic HSC topics", bn: "একক HSC টপিক" }],
+    ["168k+", { en: "questions", bn: "প্রশ্ন" }],
+    ["208", { en: "topics", bn: "টপিক" }],
     ["12", { en: "university tracks", bn: "বিশ্ববিদ্যালয় ট্র্যাক" }],
   ];
   return (
@@ -171,7 +171,7 @@ function Universities() {
   return (
     <section id="universities" aria-label={t({ en: "Universities", bn: "বিশ্ববিদ্যালয়" })} className="border-b border-line bg-surface">
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-4 gap-y-3 px-5 py-7 lg:px-20">
-        <span className="text-sm text-ink-2">{t({ en: "Built for", bn: "যাদের জন্য" })}</span>
+        <span className="text-sm text-ink-2">{t({ en: "Questions from admission tests of", bn: "যেসব ভর্তি পরীক্ষার প্রশ্ন আছে" })}</span>
         <ul className="flex flex-wrap gap-2.5 lg:gap-4">
           {unis.map((u) => (
             <li key={u} className="rounded-full border border-line bg-bg px-3.5 py-1.5 text-[13px] font-semibold text-ink">
@@ -207,11 +207,11 @@ function Features() {
     ["#87", "Arif H.", "81.50"],
   ];
   const omr = Array.from({ length: 24 }, (_, i) => [3, 11, 17, 21].includes(i));
-  const plan: [string, L][] = [
-    ["Week 1-3", { en: "Foundations", bn: "ভিত্তি" }],
-    ["Week 4-7", { en: "Topic drills", bn: "টপিক ড্রিল" }],
-    ["Week 8-10", { en: "Full mocks", bn: "ফুল মক" }],
-    ["Week 11-12", { en: "Final sprint", bn: "শেষ দৌড়" }],
+  const plan: [L, L][] = [
+    [{ en: "Weak topic", bn: "দুর্বল টপিক" }, { en: "Practise it", bn: "প্র্যাকটিস করো" }],
+    [{ en: "Due cards", bn: "বাকি কার্ড" }, { en: "Review them", bn: "রিভিউ করো" }],
+    [{ en: "Live exam", bn: "লাইভ পরীক্ষা" }, { en: "Take part", bn: "অংশ নাও" }],
+    [{ en: "Daily goal", bn: "দৈনিক লক্ষ্য" }, { en: "Keep your streak", bn: "স্ট্রিক ধরে রাখো" }],
   ];
   return (
     <section id="features" aria-labelledby="features-title" className="bg-bg-alt">
@@ -235,8 +235,8 @@ function Features() {
             <h3 className="mt-5 font-display text-[28px] font-bold">{t({ en: "Live model tests, like the real hall", bn: "আসল হলের মতো লাইভ মডেল টেস্ট" })}</h3>
             <p className="mt-4 max-w-[688px] text-base leading-relaxed text-cream/85">
               {t({
-                en: "Same timing, negative marking and question mix as your target unit. Results and national rank in seconds.",
-                bn: "তোমার টার্গেট ইউনিটের মতো সময়, নেগেটিভ মার্কিং ও প্রশ্নের ধরন। ফলাফল ও জাতীয় র‍্যাঙ্ক কয়েক সেকেন্ডে।",
+                en: "A timed exam every day, plus model tests for private universities. Your result and rank come in seconds.",
+                bn: "প্রতিদিন একটি সময় ধরা পরীক্ষা, সাথে প্রাইভেট বিশ্ববিদ্যালয়ের মডেল টেস্ট। ফলাফল ও র‍্যাঙ্ক কয়েক সেকেন্ডে।",
               })}
             </p>
             <ol className="mt-5 space-y-2.5 rounded-2xl bg-black/20 p-4" aria-label={t({ en: "Sample leaderboard", bn: "নমুনা লিডারবোর্ড" })}>
@@ -303,8 +303,8 @@ function Features() {
             <h3 className="mt-3.5 font-display text-[22px] font-bold text-ink">{t({ en: "Bhaiya, your AI tutor", bn: "ভাইয়া, তোমার এআই টিউটর" })}</h3>
             <p className="mt-3 text-[15px] leading-relaxed text-ink-2">
               {t({
-                en: "Stuck? Ask in Bangla or English. Bhaiya explains step by step and never just gives the answer.",
-                bn: "আটকে গেছ? বাংলা বা ইংরেজিতে জিজ্ঞেস করো। ভাইয়া ধাপে ধাপে বোঝায়, শুধু উত্তর বলে দেয় না।",
+                en: "Stuck? Ask in Bangla or English. Bhaiya explains step by step. It is an AI and can be wrong, so check important answers.",
+                bn: "আটকে গেছ? বাংলা বা ইংরেজিতে জিজ্ঞেস করো। ভাইয়া ধাপে ধাপে বোঝায়। এটি এআই, ভুলও করতে পারে, তাই জরুরি উত্তর মিলিয়ে নাও।",
               })}
             </p>
             <div className="mt-3.5 rounded-2xl border border-sun/60 bg-sun/15 p-3.5 text-[13px] text-ink">
@@ -314,11 +314,11 @@ function Features() {
           </Card>
           <Card className="p-8">
             <IconBox tone="bg-[#1f9d55]/12 text-[#146c3a]" glyph="▦" />
-            <h3 className="mt-3.5 font-display text-[22px] font-bold text-ink">{t({ en: "Scan your OMR sheet", bn: "OMR শিট স্ক্যান করো" })}</h3>
+            <h3 className="mt-3.5 font-display text-[22px] font-bold text-ink">{t({ en: "Practise on paper", bn: "কাগজে প্র্যাকটিস করো" })}</h3>
             <p className="mt-3 text-[15px] leading-relaxed text-ink-2">
               {t({
-                en: "Practised on paper? Snap the OMR sheet and get marks, rank and mistakes in your vault.",
-                bn: "কাগজে প্র্যাকটিস করেছ? OMR শিটের ছবি তোলো — নম্বর, র‍্যাঙ্ক আর ভুলগুলো চলে যাবে ভল্টে।",
+                en: "Print an OMR sheet, fill it in by hand, then scan its QR code and enter your answers to get your marks.",
+                bn: "OMR শিট প্রিন্ট করে হাতে পূরণ করো। তারপর QR কোড স্ক্যান করে উত্তরগুলো দাও, নম্বর পেয়ে যাবে।",
               })}
             </p>
             <div aria-hidden className="mt-3.5 flex flex-wrap gap-1.5 rounded-2xl bg-surface-2 p-3.5">
@@ -331,18 +331,18 @@ function Features() {
 
         <div className="mt-12 grid items-center gap-8 rounded-[28px] bg-orange p-8 text-plum-deep lg:grid-cols-[minmax(0,380px)_1fr] lg:gap-10 lg:p-9">
           <div>
-            <h3 className="font-display text-[28px] font-extrabold">{t({ en: "Your 90-day admission plan", bn: "তোমার ৯০ দিনের ভর্তি প্ল্যান" })}</h3>
+            <h3 className="font-display text-[28px] font-extrabold">{t({ en: "Know what to do today", bn: "আজ কী পড়বে, জেনে নাও" })}</h3>
             <p className="mt-3 leading-relaxed">
               {t({
-                en: "Pick your target unit and exam date. Prep404 builds a day-by-day plan and adjusts it every time you practise.",
-                bn: "টার্গেট ইউনিট ও পরীক্ষার তারিখ দাও। Prep404 দিনে দিনে প্ল্যান বানায় আর প্রতিবার প্র্যাকটিসে ঠিক করে নেয়।",
+                en: "Pick your target universities and a daily goal. Each day Prep404 suggests the next steps from your weak topics and due cards.",
+                bn: "টার্গেট বিশ্ববিদ্যালয় আর দৈনিক লক্ষ্য ঠিক করো। দুর্বল টপিক আর বাকি কার্ড দেখে Prep404 প্রতিদিন পরের ধাপগুলো বলে দেয়।",
               })}
             </p>
           </div>
           <ol className="grid grid-cols-2 gap-3 xl:grid-cols-4">
             {plan.map(([w, l], i) => (
-              <li key={w} className={`rounded-2xl p-4 ${i < 2 ? "bg-white" : "bg-white/25"}`}>
-                <span className="block text-xs">{w}</span>
+              <li key={w.en} className={`rounded-2xl p-4 ${i < 2 ? "bg-white" : "bg-white/25"}`}>
+                <span className="block text-xs">{t(w)}</span>
                 <span className="mt-1 block font-display text-base font-bold">{t(l)}</span>
               </li>
             ))}
@@ -360,15 +360,15 @@ function HowItWorks() {
   const steps: [L, L][] = [
     [
       { en: "Tell us your target", bn: "টার্গেট জানাও" },
-      { en: "Unit, university and exam date. Takes 40 seconds.", bn: "ইউনিট, বিশ্ববিদ্যালয় ও পরীক্ষার তারিখ। ৪০ সেকেন্ড লাগে।" },
+      { en: "Your HSC batch and up to five units. It takes a minute or two.", bn: "তোমার HSC ব্যাচ আর সর্বোচ্চ পাঁচটি ইউনিট। এক-দুই মিনিট লাগে।" },
     ],
     [
-      { en: "Take a 15-min diagnostic", bn: "১৫ মিনিটের ডায়াগনস্টিক দাও" },
-      { en: "We find your weak topics before you waste time on strong ones.", bn: "শক্ত টপিকে সময় নষ্টের আগেই দুর্বল টপিক খুঁজে বের করি।" },
+      { en: "Practise and see your weak topics", bn: "প্র্যাকটিস করো, দুর্বল টপিক চিনে নাও" },
+      { en: "Every answer updates your topic map, so you see where you lose marks.", bn: "প্রতিটি উত্তরে তোমার টপিক ম্যাপ বদলায়, তাই কোথায় নম্বর হারাচ্ছ দেখতে পাও।" },
     ],
     [
       { en: "Follow today’s plan", bn: "আজকের প্ল্যান মেনে চলো" },
-      { en: "Daily goal, due cards, one live mock a week. Watch your rank climb.", bn: "দৈনিক লক্ষ্য, বাকি কার্ড, সপ্তাহে একটা লাইভ মক। র‍্যাঙ্ক বাড়তে দেখো।" },
+      { en: "A daily goal, your due cards and a live exam every day.", bn: "দৈনিক লক্ষ্য, বাকি কার্ড আর প্রতিদিন একটি লাইভ পরীক্ষা।" },
     ],
   ];
   return (
@@ -396,87 +396,70 @@ function HowItWorks() {
 
 /* ---------- live band ---------- */
 
+type FeedExam = { title: string; opens_at: string; closes_at: string };
+type LiveExam = { title: string; opens: number; closes: number };
+
+/** The exam with a short window that runs now, else the next one to open. Tests that stay open for weeks are no event. */
+function nextLiveExam(exams: FeedExam[], now: number): LiveExam | null {
+  return (
+    exams
+      .map((e) => ({ title: e.title, opens: Date.parse(e.opens_at), closes: Date.parse(e.closes_at) }))
+      .filter((e) => e.closes > now && e.closes - e.opens <= 86_400_000)
+      .sort((a, b) => a.opens - b.opens)[0] ?? null
+  );
+}
+
 function LiveBand() {
-  const { t } = usePrefs();
+  const { lang, t } = usePrefs();
+  const [exams, setExams] = useState<FeedExam[]>([]);
+  const [now, setNow] = useState<number | null>(null);
+
+  useEffect(() => {
+    const ctl = new AbortController();
+    fetch(`${API_URL}/api/v2/exams/feed`, { signal: ctl.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { exams?: FeedExam[] } | null) => {
+        setNow(Date.now());
+        setExams(d?.exams ?? []);
+      })
+      .catch(() => {});
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => {
+      ctl.abort();
+      clearInterval(id);
+    };
+  }, []);
+
+  const exam = now === null ? null : nextLiveExam(exams, now);
+  const open = !!exam && now !== null && exam.opens <= now;
+  const at = (ms: number) =>
+    new Date(ms).toLocaleString(lang === "bn" ? "bn-BD" : "en-GB", { timeZone: "Asia/Dhaka", weekday: "long", hour: "numeric", minute: "2-digit", hour12: true });
   return (
     <section id="live" aria-labelledby="live-title" className="bg-plum-deep text-white">
       <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-5 py-12 lg:flex-row lg:items-center lg:justify-between lg:px-20">
         <div>
           <p className="inline-flex items-center gap-2 rounded-full bg-[#e5484d]/20 px-3 py-1.5 text-xs font-bold text-[#ffb4b6]">
             <span className="pulse-dot h-2 w-2 rounded-full bg-[#ff6b6e]" aria-hidden />
-            {t({ en: "NEXT LIVE MOCK", bn: "পরের লাইভ মক" })}
+            {open ? t({ en: "OPEN NOW", bn: "এখন চলছে" }) : t({ en: "NEXT LIVE EXAM", bn: "পরের লাইভ পরীক্ষা" })}
           </p>
           <h2 id="live-title" className="mt-2.5 font-display text-[30px] font-extrabold">
-            {t({ en: "AUST Engineering — Official Model Test", bn: "আহছানউল্লাহ ইঞ্জিনিয়ারিং — অফিসিয়াল মডেল টেস্ট" })}
+            {exam ? exam.title : t({ en: "A live exam every day", bn: "প্রতিদিন একটি লাইভ পরীক্ষা" })}
           </h2>
-          <p className="mt-2.5 text-cream/80">
-            {t({
-              en: "Daily Live Window · 10:00 AM – 10:00 PM · Instant National Rank",
-              bn: "প্রতিদিন লাইভ স্লট · সকাল ১০টা – রাত ১০টা · তাৎক্ষণিক জাতীয় র‍্যাঙ্ক",
-            })}
-          </p>
+          {exam && (
+            <p className="mt-2.5 text-cream/80">
+              {open ? t({ en: `Closes ${at(exam.closes)}, Dhaka time`, bn: `শেষ হবে ${at(exam.closes)}` }) : t({ en: `Opens ${at(exam.opens)}, Dhaka time`, bn: `শুরু হবে ${at(exam.opens)}` })}
+            </p>
+          )}
         </div>
-        <Countdown />
-        <a href={planHref("free")} data-plan="free" className={`${btnPrimary} self-start lg:self-auto`}>
-          {t({ en: "Book my seat — free", bn: "আমার সিট বুক করো — ফ্রি" })}
+        {exam && now !== null && (
+          <Countdown
+            left={(open ? exam.closes : exam.opens) - now}
+            label={open ? { en: "Time until this exam closes", bn: "পরীক্ষা শেষ হতে বাকি" } : { en: "Time until the next live exam", bn: "পরের লাইভ পরীক্ষার বাকি সময়" }}
+          />
+        )}
+        <a href={planHref("free")} data-plan="free" className={`${btnPrimary} shrink-0 self-start whitespace-nowrap lg:self-auto`}>
+          {t({ en: "Take part — free", bn: "অংশ নাও — ফ্রি" })}
         </a>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- testimonials ---------- */
-
-function Testimonials() {
-  const { t } = usePrefs();
-  const quotes: [L, string, string, string][] = [
-    [
-      {
-        en: "“Mistake Vault is unfair. It kept showing me the exact physics I kept getting wrong — until I stopped getting it wrong.”",
-        bn: "“মিস্টেক ভল্ট আসলে অন্যায্য। যে ফিজিক্স ভুল করতাম, বারবার সেটাই দেখাত — যতক্ষণ না ভুল করা বন্ধ হলো।”",
-      },
-      "Sadia Afrin",
-      "DU Ka Unit · Merit 312",
-      "bg-orange",
-    ],
-    [
-      { en: "“I did the live mock every Friday. The real exam felt like mock number 13.”", bn: "“প্রতি শুক্রবার লাইভ মক দিতাম। আসল পরীক্ষাটা মনে হলো ১৩ নম্বর মক।”" },
-      "Tanvir Ahmed",
-      "BUET · Merit 488",
-      "bg-plum",
-    ],
-    [
-      { en: "“Bhaiya explained organic chemistry in Bangla at 2 AM when nobody else would.”", bn: "“রাত ২টায় যখন কেউ ছিল না, ভাইয়া বাংলায় অর্গানিক কেমিস্ট্রি বুঝিয়ে দিয়েছে।”" },
-      "Nusrat Jahan",
-      "Medical · DMC",
-      "bg-[#1f9d55]",
-    ],
-  ];
-  return (
-    <section aria-labelledby="t-title" className="bg-surface">
-      <div className="mx-auto max-w-[1440px] px-5 py-20 lg:px-20 lg:py-24">
-        <div className="text-center">
-          <Eyebrow>{t({ en: "Students who made it", bn: "যারা পেরেছে" })}</Eyebrow>
-          <h2 id="t-title" className="mt-3 font-display text-3xl font-extrabold tracking-tight text-ink lg:text-[40px]">
-            {t({ en: "Built with Bangladesh’s admission candidates", bn: "বাংলাদেশের ভর্তি পরীক্ষার্থীদের সাথে তৈরি" })}
-          </h2>
-        </div>
-        <ul className="mt-10 grid items-start gap-6 md:grid-cols-3">
-          {quotes.map(([q, n, m, c]) => (
-            <li key={n}>
-              <figure className="rounded-[28px] border border-line bg-bg p-8">
-                <blockquote className="leading-relaxed text-ink">{t(q)}</blockquote>
-                <figcaption className="mt-5 flex items-center gap-3">
-                  <span aria-hidden className={`h-11 w-11 rounded-full ${c}`} />
-                  <span>
-                    <span className="block font-semibold text-ink">{n}</span>
-                    <span className="block text-sm text-ink-2">{m}</span>
-                  </span>
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
@@ -586,7 +569,7 @@ function Pricing({ paymentsClosed, setPaymentsClosed }: { paymentsClosed: boolea
           <p className="mt-3 text-ink-2">
             {paymentsClosed
               ? t({ en: "Payments are not open yet. You can start free today and upgrade when they open.", bn: "পেমেন্ট এখনো চালু হয়নি। আজই ফ্রি শুরু করো, চালু হলে আপগ্রেড করো।" })
-              : t({ en: "Pay with bKash, Nagad, Rocket or card.", bn: "বিকাশ, নগদ, রকেট বা কার্ডে পে করো।" })}
+              : t({ en: "Pay with bKash or Nagad.", bn: "বিকাশ বা নগদে পে করো।" })}
           </p>
         </div>
         <ul className="mt-10 grid items-start gap-6 md:grid-cols-2 xl:grid-cols-4">
@@ -629,7 +612,7 @@ function Faq({ paymentsClosed }: { paymentsClosed: boolean }) {
             {t({ en: "Questions parents and students ask", bn: "অভিভাবক ও শিক্ষার্থীদের প্রশ্ন" })}
           </h2>
           <p className="mt-3 text-ink-2">
-            {t({ en: "Still unsure? Message us on Facebook — a real person replies.", bn: "এখনো দ্বিধা? ফেসবুকে মেসেজ দাও — সত্যিকারের মানুষ উত্তর দেবে।" })}
+            {t({ en: "Still unsure? Write to support@prep404.app.", bn: "এখনো দ্বিধা? support@prep404.app ঠিকানায় লেখো।" })}
           </p>
         </div>
         <FaqSection paymentsClosed={paymentsClosed} />
@@ -672,7 +655,6 @@ export default function Landing() {
       <Features />
       <HowItWorks />
       <LiveBand />
-      <Testimonials />
       <Pricing paymentsClosed={paymentsClosed} setPaymentsClosed={setPaymentsClosed} />
       <Faq paymentsClosed={paymentsClosed} />
       <FinalCta />

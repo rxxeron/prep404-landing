@@ -3,8 +3,8 @@
     {
       "q": { "en": "Is the question bank based on real past papers?", "bn": "প্রশ্নব্যাংক কি আসল পুরনো প্রশ্ন থেকে?" },
       "a": {
-        "en": "Yes. 18,000+ questions from DU, BUET, medical and private university papers since 2010, each checked by teachers and tagged by topic and difficulty.",
-        "bn": "হ্যাঁ। ২০১০ থেকে ঢাবি, বুয়েট, মেডিকেল ও প্রাইভেট বিশ্ববিদ্যালয়ের ১৮,০০০+ প্রশ্ন — প্রতিটি শিক্ষকের যাচাই করা, টপিক ও কঠিনতা অনুযায়ী সাজানো।"
+        "en": "Much of it is: past papers of public, medical, engineering and private universities. The rest comes from prep books. Where the source had no answer key, an AI worked the answer out, and we are still checking those. If one looks wrong, report it with one tap.",
+        "bn": "অনেকটাই: পাবলিক, মেডিকেল, ইঞ্জিনিয়ারিং ও প্রাইভেট বিশ্ববিদ্যালয়ের পুরনো প্রশ্ন। বাকিটা প্রস্তুতির বই থেকে। যেখানে উত্তর দেওয়া ছিল না, সেখানে এআই উত্তর বের করেছে, আর আমরা সেগুলো এখনো যাচাই করছি। কোনো উত্তর ভুল মনে হলে এক ট্যাপে জানাও।"
       }
     },
     {
@@ -17,26 +17,26 @@
     {
       "q": { "en": "How do bKash and Nagad payments work?", "bn": "বিকাশ ও নগদে পেমেন্ট কীভাবে হয়?" },
       "a": {
-        "en": "Pick a plan, pay with bKash, Nagad, Rocket or card, and your plan activates automatically. You can also send money and we match it by SMS, or a parent can pay through a share link.",
-        "bn": "প্ল্যান বেছে বিকাশ, নগদ, রকেট বা কার্ডে পে করো — প্ল্যান নিজে থেকেই চালু হবে। সেন্ড মানি করলে SMS দিয়ে মিলিয়ে নিই, অথবা অভিভাবক শেয়ার লিংকে পে করতে পারেন।"
+        "en": "Pick a plan and send the money with bKash or Nagad. We match your payment by its transaction ID, and your plan starts once it is confirmed.",
+        "bn": "প্ল্যান বেছে বিকাশ বা নগদে টাকা পাঠাও। ট্রানজেকশন আইডি দিয়ে আমরা পেমেন্ট মিলিয়ে নিই, নিশ্চিত হলেই প্ল্যান চালু হয়।"
       },
       "whenClosed": {
-        "en": "Payments are not open yet. Start free today. When they open, you will be able to pay with bKash, Nagad, Rocket or card.",
-        "bn": "পেমেন্ট এখনো চালু হয়নি। আজই ফ্রি শুরু করো। চালু হলে বিকাশ, নগদ, রকেট বা কার্ডে পে করতে পারবে।"
+        "en": "Payments are not open yet. Start free today. When they open, you will be able to pay with bKash or Nagad.",
+        "bn": "পেমেন্ট এখনো চালু হয়নি। আজই ফ্রি শুরু করো। চালু হলে বিকাশ বা নগদে পে করতে পারবে।"
       }
     },
     {
       "q": { "en": "Does it work offline?", "bn": "অফলাইনে কি কাজ করে?" },
       "a": {
-        "en": "Your due review cards and downloaded question sets work offline. Results sync the next time you are online.",
-        "bn": "রিভিউ কার্ড ও ডাউনলোড করা প্রশ্নসেট অফলাইনে চলে। অনলাইনে এলে ফলাফল সিঙ্ক হয়।"
+        "en": "No, you need a connection. In an exam your answers are saved as you go, so a dropped connection does not lose them.",
+        "bn": "না, ইন্টারনেট লাগবে। তবে পরীক্ষায় উত্তর দেওয়ার সাথে সাথে সেভ হয়, তাই সংযোগ চলে গেলেও উত্তর হারায় না।"
       }
     },
     {
       "q": { "en": "Is my data safe?", "bn": "আমার তথ্য কি নিরাপদ?" },
       "a": {
-        "en": "We never sell your data. Results and chats are encrypted, and you can delete your account at any time. See our privacy policy for details.",
-        "bn": "আমরা কখনো তোমার তথ্য বিক্রি করি না। ফলাফল ও চ্যাট এনক্রিপ্টেড, যেকোনো সময় অ্যাকাউন্ট মুছে ফেলা যায়। বিস্তারিত প্রাইভেসি পলিসিতে।"
+        "en": "We never sell your data. Your email and phone number are stored encrypted, and you can delete your account at any time. See our privacy policy for details.",
+        "bn": "আমরা কখনো তোমার তথ্য বিক্রি করি না। তোমার ইমেইল ও ফোন নম্বর এনক্রিপ্ট করে রাখা হয়, আর যেকোনো সময় অ্যাকাউন্ট মুছে ফেলা যায়। বিস্তারিত প্রাইভেসি পলিসিতে।"
       }
     }
   ],
@@ -46,12 +46,11 @@
       "name": { "en": "Free", "bn": "ফ্রি" },
       "price": "৳0",
       "per": { "en": "forever", "bn": "সবসময়" },
-      "note": { "en": "Try everything once", "bn": "সবকিছু একবার চেখে দেখো" },
+      "note": { "en": "Everything you need to start", "bn": "শুরু করতে যা লাগে সব" },
       "features": [
-        { "en": "3 model tests / month", "bn": "মাসে ৩টি মডেল টেস্ট" },
-        { "en": "Mistake Vault (50 cards)", "bn": "মিস্টেক ভল্ট (৫০ কার্ড)" },
-        { "en": "5 Bhaiya questions / day", "bn": "দিনে ৫টি ভাইয়া প্রশ্ন" },
-        { "en": "Weekly live mock", "bn": "সাপ্তাহিক লাইভ মক" }
+        { "en": "A live exam every day", "bn": "প্রতিদিন একটি লাইভ পরীক্ষা" },
+        { "en": "Practice and Mistake Vault", "bn": "প্র্যাকটিস ও মিস্টেক ভল্ট" },
+        { "en": "10 Bhaiya messages / day", "bn": "দিনে ১০টি ভাইয়া মেসেজ" }
       ],
       "cta": { "en": "Start free", "bn": "ফ্রি শুরু" },
       "style": "light"
@@ -66,7 +65,7 @@
         { "en": "Verified via school, madrasa or NGO partner", "bn": "স্কুল, মাদ্রাসা বা এনজিও পার্টনারের মাধ্যমে যাচাই" },
         { "en": "No income questions on screen", "bn": "স্ক্রিনে আয়ের কোনো প্রশ্ন নেই" },
         { "en": "All live mocks + national rank", "bn": "সব লাইভ মক + জাতীয় র‍্যাঙ্ক" },
-        { "en": "Unlimited Bhaiya AI", "bn": "আনলিমিটেড ভাইয়া এআই" }
+        { "en": "200 Bhaiya messages / day", "bn": "দিনে ২০০টি ভাইয়া মেসেজ" }
       ],
       "cta": { "en": "Apply in 2 min", "bn": "২ মিনিটে আবেদন" },
       "style": "green"
@@ -78,11 +77,9 @@
       "per": { "en": "until exam day", "bn": "পরীক্ষার দিন পর্যন্ত" },
       "note": { "en": "For the whole admission season", "bn": "পুরো ভর্তি মৌসুমের জন্য" },
       "features": [
-        { "en": "Unlimited model tests", "bn": "আনলিমিটেড মডেল টেস্ট" },
-        { "en": "Unlimited Mistake Vault", "bn": "আনলিমিটেড মিস্টেক ভল্ট" },
-        { "en": "Unlimited Bhaiya AI", "bn": "আনলিমিটেড ভাইয়া এআই" },
-        { "en": "All live mocks + national rank", "bn": "সব লাইভ মক + জাতীয় র‍্যাঙ্ক" },
-        { "en": "OMR scanner", "bn": "OMR স্ক্যানার" }
+        { "en": "Everything in Free", "bn": "ফ্রি-এর সবকিছু" },
+        { "en": "200 Bhaiya messages / day", "bn": "দিনে ২০০টি ভাইয়া মেসেজ" },
+        { "en": "One payment for the whole season", "bn": "পুরো মৌসুমের জন্য একবার পেমেন্ট" }
       ],
       "cta": { "en": "Get Pro Season", "bn": "প্রো সিজন নাও" },
       "style": "featured"
@@ -95,9 +92,7 @@
       "note": { "en": "With mentor support", "bn": "মেন্টর সাপোর্টসহ" },
       "features": [
         { "en": "Everything in Pro", "bn": "প্রো-এর সবকিছু" },
-        { "en": "Weekly 1:1 mentor call", "bn": "সাপ্তাহিক ১:১ মেন্টর কল" },
-        { "en": "Personal study plan review", "bn": "ব্যক্তিগত স্টাডি প্ল্যান রিভিউ" },
-        { "en": "Priority doubt solving", "bn": "অগ্রাধিকার ভিত্তিতে প্রশ্ন সমাধান" }
+        { "en": "Mentor support is being prepared. Ask us before you buy.", "bn": "মেন্টর সাপোর্ট প্রস্তুত হচ্ছে। কেনার আগে আমাদের জিজ্ঞেস করো।" }
       ],
       "cta": { "en": "Get Elite", "bn": "এলিট নাও" },
       "style": "dark"

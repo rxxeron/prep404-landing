@@ -46,13 +46,13 @@ export default function DeleteAccountPage() {
           <Bullets
             items={[
               "Your profile, sign-in and target universities.",
-              "Practice history, mock exam results and your Mistake Vault.",
+              "Practice history and your Mistake Vault.",
               "AI tutor chats, mentor questions, study circle memberships and battle rating.",
-              "Your plan, any time left on it, and your payment history. Save any receipts you need from Plan & Subscription first.",
+              "Your plan and any time left on it.",
             ]}
           />
           <p>
-            We keep one record that an account was deleted, with no name, email or phone number in it.
+            We keep payment records for our accounts, including the wallet number that paid. Your exam results stay without your name, so that other ranks don&apos;t change. We also keep one record that an account was deleted, with no name, email or phone number in it.
           </p>
         </DocSection>
       </div>
