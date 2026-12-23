@@ -72,7 +72,7 @@
       "name": { "en": "Pro Season", "bn": "প্রো সিজন" },
       "price": "৳1,499",
       "per": { "en": "until exam day", "bn": "পরীক্ষার দিন পর্যন্ত" },
-      "note": { "en": "Most students pick this", "bn": "বেশিরভাগ শিক্ষার্থী এটাই নেয়" },
+      "note": { "en": "For the whole admission season", "bn": "পুরো ভর্তি মৌসুমের জন্য" },
       "features": [
         { "en": "Unlimited model tests", "bn": "আনলিমিটেড মডেল টেস্ট" },
         { "en": "Unlimited Mistake Vault", "bn": "আনলিমিটেড মিস্টেক ভল্ট" },
