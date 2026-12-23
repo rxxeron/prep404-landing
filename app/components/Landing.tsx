@@ -559,11 +559,9 @@ function PlanCard({ p }: { p: Plan }) {
   );
 }
 
-function Pricing() {
+function Pricing({ paymentsClosed, setPaymentsClosed }: { paymentsClosed: boolean; setPaymentsClosed: (closed: boolean) => void }) {
   const { t } = usePrefs();
   const [plans, setPlans] = useState<Plan[]>(defaultPlans);
-  /** True only when the server says there is no way to pay: no online checkout and no wallet number. */
-  const [paymentsClosed, setPaymentsClosed] = useState(false);
 
   useEffect(() => {
     const ctl = new AbortController();
@@ -575,7 +573,7 @@ function Pricing() {
       })
       .catch(() => {});
     return () => ctl.abort();
-  }, []);
+  }, [setPaymentsClosed]);
 
   return (
     <section id="pricing" aria-labelledby="pricing-title" className="bg-bg-alt">
@@ -620,7 +618,7 @@ function Pricing() {
 
 /* ---------- faq / cta / footer ---------- */
 
-function Faq() {
+function Faq({ paymentsClosed }: { paymentsClosed: boolean }) {
   const { t } = usePrefs();
   return (
     <section id="faq" aria-labelledby="faq-title" className="bg-bg">
@@ -634,7 +632,7 @@ function Faq() {
             {t({ en: "Still unsure? Message us on Facebook — a real person replies.", bn: "এখনো দ্বিধা? ফেসবুকে মেসেজ দাও — সত্যিকারের মানুষ উত্তর দেবে।" })}
           </p>
         </div>
-        <FaqSection />
+        <FaqSection paymentsClosed={paymentsClosed} />
       </div>
     </section>
   );
@@ -665,6 +663,8 @@ function FinalCta() {
 }
 
 export default function Landing() {
+  /** True only when the server says there is no way to pay: no online checkout and no wallet number. */
+  const [paymentsClosed, setPaymentsClosed] = useState(false);
   return (
     <SiteShell>
       <Hero />
@@ -673,8 +673,8 @@ export default function Landing() {
       <HowItWorks />
       <LiveBand />
       <Testimonials />
-      <Pricing />
-      <Faq />
+      <Pricing paymentsClosed={paymentsClosed} setPaymentsClosed={setPaymentsClosed} />
+      <Faq paymentsClosed={paymentsClosed} />
       <FinalCta />
     </SiteShell>
   );
