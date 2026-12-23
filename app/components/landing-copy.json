@@ -19,6 +19,10 @@
       "a": {
         "en": "Pick a plan, pay with bKash, Nagad, Rocket or card, and your plan activates automatically. You can also send money and we match it by SMS, or a parent can pay through a share link.",
         "bn": "প্ল্যান বেছে বিকাশ, নগদ, রকেট বা কার্ডে পে করো — প্ল্যান নিজে থেকেই চালু হবে। সেন্ড মানি করলে SMS দিয়ে মিলিয়ে নিই, অথবা অভিভাবক শেয়ার লিংকে পে করতে পারেন।"
+      },
+      "whenClosed": {
+        "en": "Payments are not open yet. Start free today. When they open, you will be able to pay with bKash, Nagad, Rocket or card.",
+        "bn": "পেমেন্ট এখনো চালু হয়নি। আজই ফ্রি শুরু করো। চালু হলে বিকাশ, নগদ, রকেট বা কার্ডে পে করতে পারবে।"
       }
     },
     {
@@ -72,7 +76,7 @@
       "name": { "en": "Pro Season", "bn": "প্রো সিজন" },
       "price": "৳1,499",
       "per": { "en": "until exam day", "bn": "পরীক্ষার দিন পর্যন্ত" },
-      "note": { "en": "Most students pick this", "bn": "বেশিরভাগ শিক্ষার্থী এটাই নেয়" },
+      "note": { "en": "For the whole admission season", "bn": "পুরো ভর্তি মৌসুমের জন্য" },
       "features": [
         { "en": "Unlimited model tests", "bn": "আনলিমিটেড মডেল টেস্ট" },
         { "en": "Unlimited Mistake Vault", "bn": "আনলিমিটেড মিস্টেক ভল্ট" },

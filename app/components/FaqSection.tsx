@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { usePrefs } from "./Prefs";
 import copy from "./landing-copy.json";
 
-export default function FaqSection() {
+export default function FaqSection({ paymentsClosed = false }: { paymentsClosed?: boolean }) {
   const { t } = usePrefs();
   const [open, setOpen] = useState<number | null>(0);
   const base = useId();
@@ -34,7 +34,7 @@ export default function FaqSection() {
               </button>
             </h3>
             <div id={panel} hidden={!isOpen} className="px-6 pb-5 text-sm leading-relaxed text-ink-2 md:text-base">
-              {t(f.a)}
+              {t(paymentsClosed && "whenClosed" in f && f.whenClosed ? f.whenClosed : f.a)}
             </div>
           </div>
         );
