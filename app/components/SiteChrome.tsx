@@ -39,7 +39,7 @@ function Nav() {
   const { lang, set, t } = usePrefs();
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-plum-deep/95 backdrop-blur">
-      <div className="mx-auto flex h-[82px] max-w-[1440px] items-center justify-between gap-6 px-5 lg:px-8 xl:px-20">
+      <div className="mx-auto flex h-[82px] max-w-[1440px] items-center justify-between px-5 lg:gap-6 lg:px-8 xl:px-20">
         <Link href="/" aria-label="Prep404 home">
           <Logo />
         </Link>
@@ -54,7 +54,7 @@ function Nav() {
             ))}
           </ul>
         </nav>
-        <div className="flex shrink-0 items-center gap-3 whitespace-nowrap sm:gap-5">
+        <div className="flex items-center gap-3 sm:gap-5 lg:shrink-0 lg:whitespace-nowrap">
           <button
             type="button"
             onClick={() => set({ lang: lang === "en" ? "bn" : "en" })}

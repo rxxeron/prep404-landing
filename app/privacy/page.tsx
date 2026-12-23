@@ -60,7 +60,7 @@ export default function PrivacyPolicyPage() {
               Prep404 (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) operates the Prep404 mobile application (Flutter client), web application, and backend infrastructure. This Privacy Policy details our policies regarding the collection, usage, storage, and disclosure of personal data when you access or use our platform.
             </p>
             <p className="text-ink-2 text-sm leading-relaxed">
-              By registering an account, verifying via OTP, or participating in practice maps, mock exams, and PvP battles, you consent to the data collection and practices described in this document.
+              By registering an account or using practice, mock exams and battles, you consent to the data collection and practices described in this document.
             </p>
           </section>
 
@@ -74,9 +74,9 @@ export default function PrivacyPolicyPage() {
             </p>
             <div className="space-y-4">
               <div className="rounded-2xl border border-line bg-bg p-4">
-                <h4 className="font-display font-bold text-ink text-sm mb-1">A. Account Credentials & Verification</h4>
+                <h4 className="font-display font-bold text-ink text-sm mb-1">A. Account Details</h4>
                 <p className="text-xs text-ink-2 leading-relaxed">
-                  Bangladesh mobile telephone number (verified via SMS One-Time Password / OTP), optional student name, academic batch (e.g., HSC &apos;24, A-Level &apos;24), and curriculum medium (Bangla Version, English Version, Cambridge/Edexcel).
+                  Your name and email address, an optional Bangladesh mobile number, academic batch (e.g., HSC &apos;24, A-Level &apos;24), and curriculum medium (Bangla Version, English Version, Cambridge/Edexcel).
                 </p>
               </div>
 
@@ -162,7 +162,6 @@ export default function PrivacyPolicyPage() {
             </p>
             <ul className="list-disc list-inside space-y-2 text-sm text-ink-2 leading-relaxed marker:text-orange">
               <li><strong>Payment Gateways:</strong> Authorized MFS aggregators (bKash, Nagad). Prep404 never accesses or stores your bKash PIN, bank passwords, or card CVVs.</li>
-              <li><strong>SMS Gateways:</strong> Regulated telecommunication aggregators for delivering 6-digit OTP verification codes.</li>
               <li><strong>Cloud Storage & Database:</strong> High-security managed PostgreSQL and Redis clusters protected by strict firewall and VPC peering rules.</li>
               <li><strong>Legal Obligations:</strong> We will disclose information only when compelled by valid court orders or lawful directives under Bangladesh law.</li>
             </ul>
@@ -177,9 +176,9 @@ export default function PrivacyPolicyPage() {
               You retain full ownership of your educational profile:
             </p>
             <ul className="list-disc list-inside space-y-2 text-sm text-ink-2 leading-relaxed marker:text-orange">
-              <li><strong>Account Deletion:</strong> You can delete your account at any time in the app (Profile → Delete Account), which takes effect immediately, or by email as described below. See <a href="/delete-account/" className="font-semibold text-accent underline underline-offset-2">how to delete your account</a>.</li>
+              <li><strong>Account Deletion:</strong> You can delete your account at any time in the app (Profile → Delete Account), which takes effect immediately, or by email as described below. Exam results stay without your name. See <a href="/delete-account/" className="font-semibold text-accent underline underline-offset-2">how to delete your account</a>.</li>
               <li><strong>Data Export:</strong> You may request a machine-readable archive (JSON) of your practice question attempts and exam results.</li>
-              <li><strong>How to Submit:</strong> Send an email from your registered address or stating your registered phone number to <a href="mailto:privacy@prep404.app" className="font-semibold text-accent underline underline-offset-2">privacy@prep404.app</a> with the subject line <em>&quot;Account Deletion Request&quot;</em>. All identifying records will be purged within 7 business days.</li>
+              <li><strong>How to Submit:</strong> Send an email from your registered address or stating your registered phone number to <a href="mailto:privacy@prep404.app" className="font-semibold text-accent underline underline-offset-2">privacy@prep404.app</a> with the subject line <em>&quot;Account Deletion Request&quot;</em>. All identifying records will be purged within 7 business days, except payment records: those stay for our accounts, with the wallet number that paid.</li>
             </ul>
           </section>
 
@@ -199,7 +198,7 @@ export default function PrivacyPolicyPage() {
               9. Security Safeguards & Encryption
             </h2>
             <p className="text-ink-2 text-sm leading-relaxed">
-              We employ bank-grade security protocols, including AES-256 database encryption at rest, TLS 1.3 transport encryption, secure HTTP-only JWT session tokens, and automated rate limiters on SMS OTP requests to protect against brute-force attacks.
+              All traffic is encrypted with TLS. Email addresses and phone numbers are stored encrypted (AES-256). Staff can open only what their role needs, and what they do is logged.
             </p>
           </section>
 

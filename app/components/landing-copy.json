@@ -89,10 +89,10 @@
       "name": { "en": "Elite", "bn": "এলিট" },
       "price": "৳2,499",
       "per": { "en": "until exam day", "bn": "পরীক্ষার দিন পর্যন্ত" },
-      "note": { "en": "With mentor support", "bn": "মেন্টর সাপোর্টসহ" },
+      "note": { "en": "Personal mentoring is being prepared", "bn": "ব্যক্তিগত মেন্টরিং প্রস্তুত হচ্ছে" },
       "features": [
         { "en": "Everything in Pro", "bn": "প্রো-এর সবকিছু" },
-        { "en": "Mentor support is being prepared. Ask us before you buy.", "bn": "মেন্টর সাপোর্ট প্রস্তুত হচ্ছে। কেনার আগে আমাদের জিজ্ঞেস করো।" }
+        { "en": "Personal mentor sessions once they start. Ask us before you buy.", "bn": "ব্যক্তিগত মেন্টর সেশন, চালু হলে। কেনার আগে আমাদের জিজ্ঞেস করো।" }
       ],
       "cta": { "en": "Get Elite", "bn": "এলিট নাও" },
       "style": "dark"
