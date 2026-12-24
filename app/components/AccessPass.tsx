@@ -19,8 +19,8 @@ const validPhone = (p: string) => /^01[3-9]\d{8}$/.test(p);
 
 const perks: L[] = [
   { en: "Everything in Pro Season — all live mocks, national rank, Mistake Vault", bn: "প্রো সিজনের সবকিছু — সব লাইভ মক, জাতীয় র‍্যাঙ্ক, মিস্টেক ভল্ট" },
-  { en: "Unlimited Bhaiya AI tutor in Bangla", bn: "বাংলায় আনলিমিটেড ভাইয়া এআই টিউটর" },
-  { en: "Free until your exam day — ৳0, no card, no bKash", bn: "পরীক্ষার দিন পর্যন্ত ফ্রি — ৳০, কোনো কার্ড বা বিকাশ লাগবে না" },
+  { en: "Bhaiya, the AI tutor, in Bangla: 200 messages a day", bn: "বাংলায় ভাইয়া এআই টিউটর: দিনে ২০০টি মেসেজ" },
+  { en: "Free — ৳0, no card, no bKash", bn: "ফ্রি — ৳০, কোনো কার্ড বা বিকাশ লাগবে না" },
 ];
 
 const steps: L[] = [
@@ -29,7 +29,7 @@ const steps: L[] = [
     en: "Your school, madrasa or NGO partner confirms you — we never ask about family income here.",
     bn: "তোমার স্কুল, মাদ্রাসা বা এনজিও পার্টনার তোমাকে নিশ্চিত করবে — আমরা এখানে কখনো পারিবারিক আয় জিজ্ঞেস করি না।",
   },
-  { en: "We text you when your Access Pass is on — usually within 3 days.", bn: "অ্যাক্সেস পাস চালু হলে আমরা এসএমএস পাঠাব — সাধারণত ৩ দিনের মধ্যে।" },
+  { en: "We contact you on your mobile number when your Access Pass is on.", bn: "অ্যাক্সেস পাস চালু হলে তোমার মোবাইল নম্বরে জানাব।" },
 ];
 
 const field =
@@ -85,8 +85,8 @@ function Form() {
         <h2 className="font-display text-2xl font-extrabold">{t({ en: "Application received ✓", bn: "আবেদন পেয়েছি ✓" })}</h2>
         <p className="mt-3 text-white/90">
           {t({
-            en: "Your partner will confirm you, then we’ll text you when your Access Pass is on. You can start practising free right now.",
-            bn: "তোমার পার্টনার নিশ্চিত করলে অ্যাক্সেস পাস চালু করে আমরা এসএমএস পাঠাব। এখনই ফ্রিতে প্র্যাকটিস শুরু করতে পারো।",
+            en: "Your partner will confirm you, then we contact you when your Access Pass is on. You can start practising free right now.",
+            bn: "তোমার পার্টনার নিশ্চিত করলে অ্যাক্সেস পাস চালু করে তোমাকে জানাব। এখনই ফ্রিতে প্র্যাকটিস শুরু করতে পারো।",
           })}
         </p>
         <Link href="/" className="mt-6 inline-flex min-h-12 items-center rounded-2xl bg-white px-6 font-display font-bold text-[#146c3a]">

@@ -13,14 +13,14 @@ export default function PrivacyPolicyPage() {
   return (
     <SiteShell contentLang="en">
       <DocHero
-        eyebrow="Legal · App Store & Play Store compliant"
+        eyebrow="Legal"
         title="Privacy Policy"
         lead="How Prep404 collects, protects and respects learner data, test results and AI tutor conversations."
       />
       <div className="mx-auto max-w-[1440px] px-5 py-14 lg:px-20">
         <article className="mx-auto max-w-4xl rounded-3xl border border-line bg-surface p-6 sm:p-12">
           <p className="mb-8 border-b border-line pb-6 text-sm text-ink-2"><strong>Effective Date:</strong> October 2026 &nbsp;|&nbsp;{" "}
-              <strong>Last Updated:</strong> October 22, 2026 &nbsp;|&nbsp;{" "}
+              <strong>Last Updated:</strong> December 24, 2026 &nbsp;|&nbsp;{" "}
               <strong>Entity:</strong> Prep404 Technologies Ltd. (Dhaka, Bangladesh)</p>
           {/* Quick Summary Pill */}
           <div className="mb-10 rounded-2xl bg-plum-deep p-6 text-sm text-cream/85 leading-relaxed">
@@ -42,7 +42,7 @@ export default function PrivacyPolicyPage() {
               <li><a href="#section-2" className="inline-flex min-h-8 items-center hover:text-ink transition">Information We Collect</a></li>
               <li><a href="#section-3" className="inline-flex min-h-8 items-center hover:text-ink transition">How We Use Your Information</a></li>
               <li><a href="#section-4" className="inline-flex min-h-8 items-center hover:text-ink transition">Socratic AI & Automated Processing</a></li>
-              <li><a href="#section-5" className="inline-flex min-h-8 items-center hover:text-ink transition">Single-Device Session Security</a></li>
+              <li><a href="#section-5" className="inline-flex min-h-8 items-center hover:text-ink transition">Signing In</a></li>
               <li><a href="#section-6" className="inline-flex min-h-8 items-center hover:text-ink transition">Data Sharing & Third-Party Service Providers</a></li>
               <li><a href="#section-7" className="inline-flex min-h-8 items-center hover:text-ink transition">Data Retention & Deletion Rights</a></li>
               <li><a href="#section-8" className="inline-flex min-h-8 items-center hover:text-ink transition">Student & Minor Protections</a></li>
@@ -60,7 +60,7 @@ export default function PrivacyPolicyPage() {
               Prep404 (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) operates the Prep404 mobile application (Flutter client), web application, and backend infrastructure. This Privacy Policy details our policies regarding the collection, usage, storage, and disclosure of personal data when you access or use our platform.
             </p>
             <p className="text-ink-2 text-sm leading-relaxed">
-              By registering an account, verifying via OTP, or participating in practice maps, mock exams, and PvP battles, you consent to the data collection and practices described in this document.
+              By registering an account or using practice, mock exams and battles, you consent to the data collection and practices described in this document.
             </p>
           </section>
 
@@ -74,9 +74,9 @@ export default function PrivacyPolicyPage() {
             </p>
             <div className="space-y-4">
               <div className="rounded-2xl border border-line bg-bg p-4">
-                <h4 className="font-display font-bold text-ink text-sm mb-1">A. Account Credentials & Verification</h4>
+                <h4 className="font-display font-bold text-ink text-sm mb-1">A. Account Details</h4>
                 <p className="text-xs text-ink-2 leading-relaxed">
-                  Bangladesh mobile telephone number (verified via SMS One-Time Password / OTP), optional student name, academic batch (e.g., HSC &apos;24, A-Level &apos;24), and curriculum medium (Bangla Version, English Version, Cambridge/Edexcel).
+                  Your name and email address, an optional Bangladesh mobile number, academic batch (e.g., HSC &apos;24, A-Level &apos;24), and curriculum medium (Bangla Version, English Version, Cambridge/Edexcel).
                 </p>
               </div>
 
@@ -102,9 +102,9 @@ export default function PrivacyPolicyPage() {
               </div>
 
               <div className="rounded-2xl border border-line bg-bg p-4">
-                <h4 className="font-display font-bold text-ink text-sm mb-1">E. Device Identifier & Diagnostic Telemetry</h4>
+                <h4 className="font-display font-bold text-ink text-sm mb-1">E. Device & Technical Logs</h4>
                 <p className="text-xs text-ink-2 leading-relaxed">
-                  Hardware device identifier (UUID), operating system type and version, IP address, and crash reports. Device identifiers are strictly used to enforce our single-device active session policy and mitigate unauthorized account sharing.
+                  The kind of device, app version and error reports, and an address for notifications if you turn them on. Our servers keep a technical log of requests and errors for 30 days, without your internet address. It helps us find and fix problems.
                 </p>
               </div>
             </div>
@@ -121,9 +121,9 @@ export default function PrivacyPolicyPage() {
             <ul className="list-disc list-inside space-y-2 text-sm text-ink-2 leading-relaxed marker:text-orange">
               <li><strong>Curriculum Personalization:</strong> Calibrating practice difficulty and generating countdowns toward your specific university entrance exams.</li>
               <li><strong>FSRS Spaced Repetition:</strong> Forecasting formula forgetting curves and prompting daily revision intervals.</li>
-              <li><strong>Redis Real-time Leaderboards:</strong> Calculating instant national percentiles and league promotions across Alpha, Beta, Gamma, Delta, and Omega tiers.</li>
-              <li><strong>Fraud Prevention & Integrity:</strong> Restricting simultaneous logins to a single active device to preserve competitive leaderboard authenticity.</li>
-              <li><strong>Payment Processing:</strong> Reconciling subscription purchases through authorized Mobile Financial Services (bKash Direct, Nagad).</li>
+              <li><strong>Leaderboards:</strong> Working out ranks and leagues. Other learners see your first name and an initial.</li>
+              <li><strong>Fraud Prevention & Integrity:</strong> Recording how long each answer takes, so that ranked exams stay fair.</li>
+              <li><strong>Payment Processing:</strong> Reconciling subscription purchases through bKash and Nagad.</li>
             </ul>
           </section>
 
@@ -136,19 +136,19 @@ export default function PrivacyPolicyPage() {
               Prep404 incorporates a specialized Socratic AI Doubt Solver. When you request a hint or ask for formula clarification:
             </p>
             <ul className="list-disc list-inside space-y-2 text-sm text-ink-2 leading-relaxed marker:text-orange">
-              <li>Queries are transmitted securely via TLS 1.3 encryption.</li>
+              <li>Your message goes over an encrypted connection to our own tutor model, on servers we rent from Modal.</li>
               <li>Prompts are processed strictly to yield progressive educational hints, not for commercial profiling.</li>
-              <li>Under our enterprise API agreements, your queries are not used to train external public foundation models.</li>
+              <li>We do not give or sell your messages to other companies to train their models.</li>
             </ul>
           </section>
 
           {/* Section 5 */}
           <section id="section-5" className="mb-10">
             <h2 className="mb-3 font-display text-xl font-extrabold text-ink sm:text-2xl">
-              5. Single-Device Session Security
+              5. Signing In
             </h2>
             <p className="text-ink-2 text-sm leading-relaxed">
-              To safeguard user accounts and preserve the sanctity of competitive mock exams, Prep404 enforces a Redis-backed Single-Device Session Lock (<code>session:active:userId</code>). Logging into an account on a second device automatically terminates the earlier session in real time.
+              You sign in through Supabase, with Google or with your email address. Sign out when you use a shared device. If you think somebody else uses your account, write to us and we will help.
             </p>
           </section>
 
@@ -158,12 +158,15 @@ export default function PrivacyPolicyPage() {
               6. Data Sharing & Third-Party Service Providers
             </h2>
             <p className="text-ink-2 text-sm leading-relaxed mb-3">
-              We partner with trusted enterprise infrastructure providers strictly for technical platform execution:
+              We use these companies to run Prep404:
             </p>
             <ul className="list-disc list-inside space-y-2 text-sm text-ink-2 leading-relaxed marker:text-orange">
-              <li><strong>Payment Gateways:</strong> Authorized MFS aggregators (bKash, Nagad). Prep404 never accesses or stores your bKash PIN, bank passwords, or card CVVs.</li>
-              <li><strong>SMS Gateways:</strong> Regulated telecommunication aggregators for delivering 6-digit OTP verification codes.</li>
-              <li><strong>Cloud Storage & Database:</strong> High-security managed PostgreSQL and Redis clusters protected by strict firewall and VPC peering rules.</li>
+              <li><strong>Payment Gateways:</strong> bKash and Nagad. Prep404 never accesses or stores your bKash PIN, bank passwords, or card CVVs.</li>
+              <li><strong>Servers:</strong> Our database runs on our own server at Amazon Web Services, in Sydney. Our websites run on Cloudflare.</li>
+              <li><strong>Sign-in:</strong> Supabase keeps your email address and your sign-in.</li>
+              <li><strong>AI tutor:</strong> Modal runs the servers of our tutor model.</li>
+              <li><strong>Notifications and error reports:</strong> Google Firebase delivers notifications; Sentry receives error reports of the app.</li>
+              <li><strong>Usage statistics:</strong> Google Firebase and PostHog show us how the app is used. This is on until you turn it off in your profile settings.</li>
               <li><strong>Legal Obligations:</strong> We will disclose information only when compelled by valid court orders or lawful directives under Bangladesh law.</li>
             </ul>
           </section>
@@ -177,9 +180,9 @@ export default function PrivacyPolicyPage() {
               You retain full ownership of your educational profile:
             </p>
             <ul className="list-disc list-inside space-y-2 text-sm text-ink-2 leading-relaxed marker:text-orange">
-              <li><strong>Account Deletion:</strong> You can delete your account at any time in the app (Profile → Delete Account), which takes effect immediately, or by email as described below. See <a href="/delete-account/" className="font-semibold text-accent underline underline-offset-2">how to delete your account</a>.</li>
-              <li><strong>Data Export:</strong> You may request a machine-readable archive (JSON) of your practice question attempts and exam results.</li>
-              <li><strong>How to Submit:</strong> Send an email from your registered address or stating your registered phone number to <a href="mailto:privacy@prep404.app" className="font-semibold text-accent underline underline-offset-2">privacy@prep404.app</a> with the subject line <em>&quot;Account Deletion Request&quot;</em>. All identifying records will be purged within 7 business days.</li>
+              <li><strong>Account Deletion:</strong> You can delete your account at any time in the app (Profile → Delete Account), which takes effect immediately, or by email as described below. Exam results stay without your name. See <a href="/delete-account/" className="font-semibold text-accent underline underline-offset-2">how to delete your account</a>.</li>
+              <li><strong>Data Export:</strong> You may ask us for a copy of your practice answers and exam results. Write to privacy@prep404.app with the subject line <em>&quot;Copy of my data&quot;</em>.</li>
+              <li><strong>Deletion by Email:</strong> Send an email from your registered address or stating your registered phone number to <a href="mailto:privacy@prep404.app" className="font-semibold text-accent underline underline-offset-2">privacy@prep404.app</a> with the subject line <em>&quot;Account Deletion Request&quot;</em>. All identifying records will be purged within 7 business days, except payment records: those stay for our accounts, with the wallet number that paid.</li>
             </ul>
           </section>
 
@@ -199,7 +202,7 @@ export default function PrivacyPolicyPage() {
               9. Security Safeguards & Encryption
             </h2>
             <p className="text-ink-2 text-sm leading-relaxed">
-              We employ bank-grade security protocols, including AES-256 database encryption at rest, TLS 1.3 transport encryption, secure HTTP-only JWT session tokens, and automated rate limiters on SMS OTP requests to protect against brute-force attacks.
+              All traffic is encrypted with TLS. Email addresses and phone numbers are stored encrypted (AES-256). Staff can open only what their role needs, and what they do is logged.
             </p>
           </section>
 
