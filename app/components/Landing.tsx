@@ -288,8 +288,8 @@ function Features() {
             <h3 className="mt-3.5 font-display text-[22px] font-bold text-ink">{t({ en: "1v1 Battles", bn: "১v১ ব্যাটল" })}</h3>
             <p className="mt-3 text-[15px] leading-relaxed text-ink-2">
               {t({
-                en: "Challenge a friend or a stranger at your level. 10 questions, 2 minutes, bragging rights.",
-                bn: "বন্ধু বা তোমার লেভেলের কাউকে চ্যালেঞ্জ করো। ১০ প্রশ্ন, ২ মিনিট, জেতার গর্ব।",
+                en: "Challenge a friend or a stranger at your level. 10 questions, about 3 minutes, bragging rights.",
+                bn: "বন্ধু বা তোমার লেভেলের কাউকে চ্যালেঞ্জ করো। ১০ প্রশ্ন, প্রায় ৩ মিনিট, জেতার গর্ব।",
               })}
             </p>
             <div className="mt-3.5 flex items-center justify-between rounded-2xl bg-surface-2 px-4 py-3.5 font-display text-lg font-bold text-ink">

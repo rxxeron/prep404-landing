@@ -74,7 +74,7 @@
       "id": "pro",
       "name": { "en": "Pro Season", "bn": "প্রো সিজন" },
       "price": "৳1,499",
-      "per": { "en": "until exam day", "bn": "পরীক্ষার দিন পর্যন্ত" },
+      "per": { "en": "for 180 days", "bn": "১৮০ দিনের জন্য" },
       "note": { "en": "For the whole admission season", "bn": "পুরো ভর্তি মৌসুমের জন্য" },
       "features": [
         { "en": "Everything in Free", "bn": "ফ্রি-এর সবকিছু" },
@@ -88,7 +88,7 @@
       "id": "elite",
       "name": { "en": "Elite", "bn": "এলিট" },
       "price": "৳2,499",
-      "per": { "en": "until exam day", "bn": "পরীক্ষার দিন পর্যন্ত" },
+      "per": { "en": "for 180 days", "bn": "১৮০ দিনের জন্য" },
       "note": { "en": "Personal mentoring is being prepared", "bn": "ব্যক্তিগত মেন্টরিং প্রস্তুত হচ্ছে" },
       "features": [
         { "en": "Everything in Pro", "bn": "প্রো-এর সবকিছু" },

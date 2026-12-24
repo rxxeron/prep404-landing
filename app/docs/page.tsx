@@ -46,7 +46,7 @@ export default function DocsPage() {
         <div className="min-w-0 flex-1 space-y-6">
           <DocSection id="overview" eyebrow="The platform" title="Overview">
             <div className="grid gap-4 sm:grid-cols-2">
-              <DocCard title="Flutter app (Android, iOS, web)">Practice, mock exams, AI tutor, 1v1 battles, study circles, printable OMR sheets, progress and plans. Bangla and English.</DocCard>
+              <DocCard title="Flutter app (Android, web)">Practice, mock exams, AI tutor, 1v1 battles, study circles, printable OMR sheets, progress and plans. Bangla and English.</DocCard>
               <DocCard title="Admin studio (Next.js)">Question setting and review, exam scheduling, payments, mentor inbox, moderation. Role-based: setter, moderator, scheduler, support, super admin.</DocCard>
               <DocCard title="Backend (Fastify microservices)">Eight TypeScript services behind one nginx gateway, sharing PostgreSQL and Redis.</DocCard>
               <DocCard title="Automation">GitHub Actions checks every change and puts it live. The server creates the daily exam by itself.</DocCard>
