@@ -181,8 +181,8 @@ export default function PrivacyPolicyPage() {
             </p>
             <ul className="list-disc list-inside space-y-2 text-sm text-ink-2 leading-relaxed marker:text-orange">
               <li><strong>Account Deletion:</strong> You can delete your account at any time in the app (Profile → Delete Account), which takes effect immediately, or by email as described below. Exam results stay without your name. See <a href="/delete-account/" className="font-semibold text-accent underline underline-offset-2">how to delete your account</a>.</li>
-              <li><strong>Data Export:</strong> You may ask us by email for a copy of your practice answers and exam results.</li>
-              <li><strong>How to Submit:</strong> Send an email from your registered address or stating your registered phone number to <a href="mailto:privacy@prep404.app" className="font-semibold text-accent underline underline-offset-2">privacy@prep404.app</a> with the subject line <em>&quot;Account Deletion Request&quot;</em>. All identifying records will be purged within 7 business days, except payment records: those stay for our accounts, with the wallet number that paid.</li>
+              <li><strong>Data Export:</strong> You may ask us for a copy of your practice answers and exam results. Write to privacy@prep404.app with the subject line <em>&quot;Copy of my data&quot;</em>.</li>
+              <li><strong>Deletion by Email:</strong> Send an email from your registered address or stating your registered phone number to <a href="mailto:privacy@prep404.app" className="font-semibold text-accent underline underline-offset-2">privacy@prep404.app</a> with the subject line <em>&quot;Account Deletion Request&quot;</em>. All identifying records will be purged within 7 business days, except payment records: those stay for our accounts, with the wallet number that paid.</li>
             </ul>
           </section>
 
